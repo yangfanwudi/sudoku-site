@@ -11,6 +11,7 @@
 <link rel="canonical" href="https://vocabfan.online/">
 <link rel="alternate" type="application/rss+xml" title="数独扫雷博客 RSS" href="https://sudoku.vocabfan.online/feed.xml">
 <meta name="theme-color" content="#0f0c29">
+<link rel="preload" as="image" href="assets/hero-bg.jpg" fetchpriority="high">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -23,11 +24,13 @@
 <meta property="og:image" content="https://sudoku.vocabfan.online/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="数独扫雷封面：深色金色数独盘面裂开地雷缺口，标题「数独扫雷 · 填数独·躲地雷」">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="数独扫雷 - 在线数独+扫雷游戏，免费玩 | Sudoku Minesweeper">
 <meta name="twitter:description" content="在线免费玩数独扫雷：标准数独规则加上扫雷式隐藏地雷，经典/简单/困难/17数四种难度 + 每日挑战，无限题目，手机电脑都能玩。">
 <meta name="twitter:image" content="https://sudoku.vocabfan.online/assets/og-cover.jpg">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"数独扫雷","url":"https://sudoku.vocabfan.online/","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-CN","en"],"description":"数独扫雷：在标准 9×9 数独中加入扫雷式隐藏地雷，支持经典、简单、困难、17 数四种难度，外加每日挑战，免费在线玩。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
 </script>
@@ -118,8 +121,8 @@
             </div>
         </div>
 
-        <!-- 数独网格 -->
-        <div class="sudoku-grid" id="sudoku-grid"></div>
+        <!-- 数独网格（role=grid 宿主 + 81 个 gridcell 的 aria-label 由 renderGrid 动态写入） -->
+        <div class="sudoku-grid" id="sudoku-grid" role="grid" aria-label="数独棋盘 9×9"></div>
 
         <!-- 颜色图例 -->
         <div class="legend">
@@ -253,11 +256,11 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div>
-      <h4>数独扫雷</h4>
+      <h3>数独扫雷</h3>
       <p>填数独 · 躲地雷。纯前端运行的免费在线小游戏，无需登录，题目每局现场生成。</p>
     </div>
     <div>
-      <h4>玩</h4>
+      <h3>玩</h3>
       <a href="index.html#game">在线游戏</a>
       <a href="how-to-play.html">玩法规则</a>
       <a href="strategies.html">数独技巧</a>
@@ -267,7 +270,7 @@
       <a href="sudoku-terms.html">术语中英对照</a>
     </div>
     <div>
-      <h4>站</h4>
+      <h3>站</h3>
       <a href="all.html">全部作品</a>
       <a href="blog.html">博客</a>
       <a href="about.html">关于本站</a>
@@ -275,17 +278,18 @@
       <a href="feedback.html">反馈与建议</a>
     </div>
     <div>
-      <h4>支持</h4>
+      <h3>支持</h3>
       <p>把本站分享给一个喜欢数独的朋友，就是最大的支持。</p>
     </div>
   </div>
   <div class="site-footer__bottom">© 2026 数独扫雷 · 非官方站点，与任何游戏厂商无关 · 本站不使用账号系统，游戏数据只留在你的浏览器里。</div>
 </footer>
 <a class="feedback-fab" href="feedback.html" aria-label="反馈与建议">💬 反馈</a>
-<script src="sudoku.js"></script>
+<script src="sudoku.js?v=4" defer></script>
     <script>
         // ============================================================
         // 游戏主逻辑
+        // （sudoku.js 带 defer，本脚本在 DOMContentLoaded 后启动，保证算法函数已就绪）
         // ============================================================
 
         // 游戏状态
@@ -595,6 +599,15 @@
                             cell.classList.add('conflict');
                         }
                     }
+
+                    // a11y：给格子可访问名称（行/列 + 当前值/状态）
+                    const cellValue = isGiven ? state.puzzle[r][c] : (playerVal !== 0 ? playerVal : null);
+                    let cellLabel = `第${r + 1}行 第${c + 1}列`;
+                    if (cellValue !== null) cellLabel += `，${isGiven ? '题目' : '已填'}${cellValue}`;
+                    if (state.puzzle[r][c] !== 0) cellLabel += `，相邻${state.hintMap[r][c]}颗雷`;
+                    if (state.shoveled[r][c]) cellLabel += '，已铲雷';
+                    cell.setAttribute('role', 'gridcell');
+                    cell.setAttribute('aria-label', cellLabel);
 
                     // 有标记数字且没有大数字时，显示3x3 grid固定位置小数字
                     if (marks && marks.size > 0 && playerVal === 0) {
@@ -1301,8 +1314,13 @@
         });
 
         // ---------- 启动游戏 ----------
-
-        initGame('easy');
+        // sudoku.js 为 defer 脚本：defer 脚本在 DOMContentLoaded 事件前执行，
+        // 因此这里监听 DOMContentLoaded 即可保证 generatePuzzle 等函数已定义。
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => initGame('easy'));
+        } else {
+            initGame('easy');
+        }
     </script>
 
 <script>
