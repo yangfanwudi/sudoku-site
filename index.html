@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://vocabfan.online/">
 <link rel="alternate" type="application/rss+xml" title="数独扫雷博客 RSS" href="https://sudoku.vocabfan.online/feed.xml">
 <meta name="theme-color" content="#0f0c29">
-<link rel="preload" as="image" href="assets/hero-bg.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-bg-v2.webp" fetchpriority="high">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="数独扫雷 - 在线数独+扫雷游戏，免费玩 | Sudoku Minesweeper">
 <meta name="twitter:description" content="在线免费玩数独扫雷：标准数独规则加上扫雷式隐藏地雷，经典/简单/困难/17数四种难度 + 每日挑战，无限题目，手机电脑都能玩。">
 <meta name="twitter:image" content="https://sudoku.vocabfan.online/assets/og-cover.jpg">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"数独扫雷","url":"https://sudoku.vocabfan.online/","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-CN","en"],"description":"数独扫雷：在标准 9×9 数独中加入扫雷式隐藏地雷，支持经典、简单、困难、17 数四种难度，外加每日挑战，免费在线玩。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
 </script>
@@ -39,7 +39,7 @@
 </script>
 
 </head>
-<body>
+<body class="page-game">
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand" href="index.html"><span class="brand__mark">🧩</span><span>数独扫雷</span></a>
@@ -58,146 +58,210 @@
 <main>
   <section class="hero">
     <div class="hero__inner">
-      <div class="hero__copy">
+      <div class="hero__intro">
         <span class="badge">SUDOKU × MINESWEEPER</span>
         <h1>数独扫雷</h1>
-        <p class="hero__lead">经典 9×9 数独，加上扫雷式隐藏地雷。先推理、再铲雷——填到雷就结束，铲雷也要满足条件。四种难度 + 每日挑战，无限题目，免费在线玩。</p>
+        <p class="hero__lead"><span class="lead-a">经典 9×9 数独，加上扫雷式隐藏地雷。</span><span class="lead-b">先推理、再铲雷——硬铲或踩雷会结束本局，简单模式第一次踩雷有护盾。四种难度 + 每日挑战，无限题目，免费在线玩。</span></p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#game">立即开玩</a>
           <a class="btn btn--ghost" href="how-to-play.html">30 秒看懂规则</a>
           <button class="btn btn--ghost" id="share-btn" type="button">分享</button>
         </div>
+      </div>
+
+      <div class="hero__game" id="game">
+        <div class="sm-card" id="game-card">
+          <div hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.4v5l3.3 1.9"/></symbol>
+            <symbol id="i-mine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/><path d="M12 4.2v2.2M12 17.6v2.2M4.2 12h2.2M17.6 12h2.2M6.6 6.6l1.6 1.6M15.8 15.8l1.6 1.6M17.4 6.6l-1.6 1.6M8.2 15.8l-1.6 1.6"/></symbol>
+            <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21.5v-17"/><path d="M5.5 4.5H16l-2.2 3 2.2 3H5.5" fill="currentColor" stroke="currentColor"/></symbol>
+            <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.3-4.3L16.9 4.1a2.1 2.1 0 013 3L8.8 18.2l-4.3 1.3z"/><path d="M15.3 5.7l3 3"/></symbol>
+            <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 13.5L4 9l4.5-4.5"/><path d="M4 9h9.5a6 6 0 016 6v1.5"/></symbol>
+            <symbol id="i-shovel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5h4"/><path d="M12 2.5V11"/><path d="M7.5 11h9v3.4a4.5 4.5 0 01-9 0z"/></symbol>
+            <symbol id="i-loupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5L20.5 20.5"/></symbol>
+            <symbol id="i-new" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 11-2.5-6"/><path d="M20.5 3.5v5h-5"/></symbol>
+            <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5H21v14H8.5L2.5 12z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/></symbol>
+            <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 8.3-7 9.8-4-1.5-7-5.2-7-9.8V5.8z"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13l5 5L19.5 7"/></symbol>
+            <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 5H5.5a3 3 0 003 3.5M16 5h2.5a3 3 0 01-3 3.5"/><path d="M12 13v4M9 20h6M10 17h4"/></symbol>
+            <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s4 3.4 4 7.8a4 4 0 11-8 0c0-1.5.5-2.8 1.4-4.1.4 1.2 1 2 1.9 2.3C11.5 7.6 12 5.4 12 3z"/><path d="M12 21a7 7 0 007-7" opacity=".4"/></symbol>
+            <symbol id="i-grid9" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="6" cy="6" r="1.9"/><circle cx="12" cy="6" r="1.9"/><circle cx="18" cy="6" r="1.9"/><circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/><circle cx="6" cy="18" r="1.9"/><circle cx="12" cy="18" r="1.9"/><circle cx="18" cy="18" r="1.9" opacity=".35"/></symbol>
+            <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4.5L21 19.5H3z" stroke-linejoin="round"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+          </svg></div>
+
+          <!-- ① 模式分段 -->
+          <div class="sm-modes" role="group" aria-label="选择模式">
+            <button class="sm-mode" type="button" data-diff="classic" aria-pressed="false"><b>经典</b><small>0 雷</small></button>
+            <button class="sm-mode" type="button" data-diff="easy" aria-pressed="true"><b>简单</b><small>5 雷</small></button>
+            <button class="sm-mode" type="button" data-diff="hard" aria-pressed="false"><b>困难</b><small>10 雷</small></button>
+            <button class="sm-mode" type="button" data-diff="17" aria-pressed="false"><b>17数</b><small>12 雷</small></button>
+            <button class="sm-mode" type="button" data-diff="daily" aria-pressed="false"><b>每日</b><small>今日</small></button>
+          </div>
+
+          <!-- ② HUD -->
+          <div class="sm-hud">
+            <span class="sm-read"><svg aria-hidden="true"><use href="#i-clock"/></svg><b id="timer">00:00</b></span>
+            <span class="sm-read is-hot"><svg aria-hidden="true"><use href="#i-mine"/></svg><b id="mine-count">5</b></span>
+            <span class="sm-read sm-read-flag"><svg aria-hidden="true"><use href="#i-flag"/></svg><b id="flag-count">0</b></span>
+            <span class="sm-read"><svg aria-hidden="true"><use href="#i-grid9"/></svg><b id="filled-count">0/30</b></span>
+            <span class="sm-shield" id="hud-shield" data-state="ready" hidden><svg aria-hidden="true"><use href="#i-shield"/></svg><span id="shield-txt">护盾×1</span></span>
+            <span class="sm-streak" id="hud-streak" hidden><svg aria-hidden="true"><use href="#i-flame"/></svg><span id="streak-txt">连续 0 天</span></span>
+            <span class="sm-status" id="sm-status" aria-live="polite"></span>
+          </div>
+          <div class="sm-progress" id="sm-progress" role="progressbar" aria-label="盘面填写进度"
+               aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><i></i></div>
+
+          <!-- ③ 棋盘 -->
+          <div class="sm-board" id="sudoku-grid" role="grid" aria-label="数独棋盘 9×9"
+               aria-rowcount="9" aria-colcount="9"></div>
+
+          <!-- ④ 数字键盘 -->
+          <div class="sm-numpad" id="numpad" role="group" aria-label="数字键盘"></div>
+
+          <!-- ⑤ 工具条 -->
+          <div class="sm-tools" id="sm-tools" role="group" aria-label="工具">
+            <button class="sm-tool" id="undo-btn" type="button"><svg aria-hidden="true"><use href="#i-undo"/></svg><span>撤销</span></button>
+            <button class="sm-tool" id="dig-btn" type="button"><svg aria-hidden="true"><use href="#i-shovel"/></svg><span>铲雷<em id="dig-meter"></em></span></button>
+            <button class="sm-tool" id="note-btn" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pencil"/></svg><span>铅笔</span></button>
+            <button class="sm-tool" id="flag-btn" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-flag"/></svg><span>插旗</span></button>
+            <button class="sm-tool" id="check-btn" type="button"><svg aria-hidden="true"><use href="#i-loupe"/></svg><span>检查<em id="check-count">×0</em></span></button>
+            <button class="sm-tool" id="new-btn" type="button"><svg aria-hidden="true"><use href="#i-new"/></svg><span>新游戏</span></button>
+          </div>
+
+          <!-- ⑥ 注脚 -->
+          <div class="sm-foot">
+            <a href="#" id="rules-link">规则</a><a href="#" id="stats-link">战绩</a><a href="feedback.html">反馈</a>
+            <span class="sm-kbd"><kbd>1–9</kbd>填数 <kbd>⌫</kbd>擦除 <kbd>Space</kbd>铲雷 <kbd>Z</kbd>撤销 <kbd>N</kbd>铅笔 <kbd>F</kbd>插旗</span>
+          </div>
+        </div>
+
+        <!-- 胜利结算层 -->
+        <div class="sm-overlay" id="victory-modal" role="dialog" aria-modal="true" aria-labelledby="v-title">
+          <div class="sm-result">
+            <svg class="sm-ico" aria-hidden="true"><use href="#i-trophy"/></svg>
+            <h2 id="v-title">排雷完成</h2>
+            <p class="meta" id="victory-meta"></p>
+            <dl class="stats">
+              <div><dt>用时</dt><dd id="v-time">00:00</dd></div>
+              <div><dt>撤销</dt><dd id="v-undo">0</dd></div>
+              <div><dt>检查</dt><dd id="v-check">0/0</dd></div>
+              <div><dt>护盾</dt><dd id="v-shield">未用</dd></div>
+            </dl>
+            <div class="streak" id="v-streak" hidden><svg aria-hidden="true"><use href="#i-flame"/></svg><span id="v-streak-txt">连续 0 天 · 今天已打卡</span></div>
+            <div class="actions">
+              <button class="btn btn--primary" id="v-again" type="button" data-autofocus>再来一局</button>
+              <button class="btn btn--ghost" id="v-switch" type="button">换个模式</button>
+              <button class="btn btn--ghost" id="v-share" type="button">分享成绩</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 失败结算层 -->
+        <div class="sm-overlay" id="fail-modal" role="dialog" aria-modal="true" aria-labelledby="f-title">
+          <div class="sm-result">
+            <svg class="sm-ico is-bad" aria-hidden="true"><use href="#i-alert"/></svg>
+            <h2 id="f-title">踩雷了</h2>
+            <p class="meta" id="fail-meta"></p>
+            <dl class="stats" style="grid-template-columns:repeat(2,1fr)">
+              <div><dt>用时</dt><dd id="fail-time">00:00</dd></div>
+              <div><dt>已填</dt><dd id="fail-filled">0/0</dd></div>
+            </dl>
+            <div class="actions">
+              <button class="btn btn--primary" id="fail-retry" type="button" data-autofocus>重新挑战</button>
+              <button class="btn btn--ghost" id="fail-switch" type="button">换个模式</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 护盾结算层 -->
+        <div class="sm-overlay" id="shield-modal" role="dialog" aria-modal="true" aria-labelledby="s-title">
+          <div class="sm-result">
+            <svg class="sm-ico" aria-hidden="true"><use href="#i-shield"/></svg>
+            <h2 id="s-title">护盾挡下了爆炸</h2>
+            <p class="meta" id="shield-meta"></p>
+            <div class="actions">
+              <button class="btn btn--primary" id="shield-ok" type="button" data-autofocus>继续游戏</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 规则弹层 -->
+        <div class="sm-overlay" id="rules-modal" role="dialog" aria-modal="true" aria-labelledby="r-title">
+          <div class="sm-result sm-result--wide sm-rules">
+            <h2 id="r-title" style="text-align:center">游戏规则</h2>
+            <h3>玩法目标</h3>
+            <p>像普通数独一样把 9×9 盘面填满（每行、每列、每个 3×3 宫都是 1–9 且不重复），同时找出藏在空格下的地雷，并满足条件把它们铲掉。铲光所有雷、填对全部空格即胜利。</p>
+            <h3>读盘</h3>
+            <p>· 只有<strong>题目初始数字</strong>的左下角显示小徽标 = 周围 8 格中的地雷数；玩家填的数字不显示。<br>
+               · 题目数字恰好等于该雷数时，格子加暗红警示底（提示附近有雷，不是报错）。<br>
+               · 青色勾 = 已铲雷的格；红旗 = 你怀疑有雷插的旗（纯标记，可随时拔）。<br>
+               · 红环 + 红字 = 填出了同行/列/宫重复（数独冲突）或检查出的错误。</p>
+            <h3>填数与铅笔</h3>
+            <p>点格子选中，再点数字键（或按键盘 1–9）填入；⌫ / Delete / 0 擦除。铅笔模式下，选中空格后点数字是做候选笔记，再点一次取消；填入数字后，同行/列/宫中相同的笔记会自动清除。</p>
+            <h3>铲雷</h3>
+            <p>· 长按空格约 0.6 秒尝试铲雷；也可以选中后按 Space 或点「铲雷」键（两击确认）。<br>
+               · 门槛：与该格相邻且同宫的格子里，至少 3 格已填数字（键上显示 n/3）。不足 3 格时铲雷被拦下，不会白送一局。<br>
+               · 填满 3 格但其中正确数字不足 3 个：铲雷失败——困难/17数/每日直接结束本局；<strong>简单模式第一次失误由护盾挡下</strong>：这颗雷会被暴露（红条纹），条件满足后再铲掉它。<br>
+               · 铲雷成功 +1 放大镜（有上限）。</p>
+            <h3>检查（放大镜）</h3>
+            <p>铲雷获得放大镜后，点「检查」进入检查模式，再点一个已填满数字的宫：全对则该宫标青✓；有错则错误数字标红。上限：简单 7 · 困难 5 · 17数 3 · 每日 5。检查与护盾消耗不可撤销。</p>
+            <h3>键盘</h3>
+            <div class="sm-kbd"><kbd>1–9</kbd>填数 <kbd>⌫/0</kbd>擦除 <kbd>Space</kbd>铲雷(两击) <kbd>Z</kbd>/<kbd>Ctrl+Z</kbd>撤销 <kbd>N</kbd>铅笔 <kbd>F</kbd>/右键插旗 <kbd>方向键</kbd>移动 <kbd>Home/End</kbd>行首尾 <kbd>Ctrl+Home/End</kbd>盘首尾 <kbd>PgUp/PgDn</kbd>上下3行</div>
+            <h3>状态图例</h3>
+            <div class="sm-legend" aria-hidden="true">
+              <figure class="sm-lg"><div class="sm-c"><span class="sm-n">8</span><span class="sm-badge">2</span></div><figcaption>题目 + 雷数</figcaption></figure>
+              <figure class="sm-lg"><div class="sm-c is-hazard"><span class="sm-n">2</span><span class="sm-badge hot">2</span></div><figcaption>警示：数字=雷数</figcaption></figure>
+              <figure class="sm-lg"><div class="sm-c is-dug"><svg class="sm-dugcheck" aria-hidden="true"><use href="#i-check"/></svg></div><figcaption>已铲雷</figcaption></figure>
+              <figure class="sm-lg"><div class="sm-c"><svg class="sm-flag" aria-hidden="true"><use href="#i-flag"/></svg></div><figcaption>疑雷旗</figcaption></figure>
+              <figure class="sm-lg"><div class="sm-c is-err is-user"><span class="sm-n">5</span></div><figcaption>冲突 / 错误</figcaption></figure>
+              <figure class="sm-lg"><div class="sm-c is-mine"><span class="sm-mineglyph"><svg aria-hidden="true"><use href="#i-mine"/></svg></span></div><figcaption>暴露的雷</figcaption></figure>
+            </div>
+            <div class="actions" style="margin-top:14px">
+              <button class="btn btn--primary" id="rules-close" type="button" data-autofocus>知道了</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 战绩弹层 -->
+        <div class="sm-overlay" id="stats-modal" role="dialog" aria-modal="true" aria-labelledby="st-title">
+          <div class="sm-result sm-result--wide">
+            <h2 id="st-title" style="text-align:center">战绩</h2>
+            <div id="stats-body"></div>
+            <div class="actions" style="margin-top:14px">
+              <button class="btn btn--primary" id="stats-close" type="button" data-autofocus>关闭</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 新游戏确认层 -->
+        <div class="sm-overlay" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="c-title">
+          <div class="sm-result">
+            <h2 id="c-title">丢弃当前进度？</h2>
+            <p class="meta" id="confirm-msg"></p>
+            <div class="actions">
+              <button class="btn btn--primary" id="confirm-ok" type="button">新开一局</button>
+              <button class="btn btn--ghost" id="confirm-cancel" type="button" data-autofocus>继续本局</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__aside">
         <ul class="hero__stats">
           <li><b>4</b><span>种难度</span></li>
           <li><b>∞</b><span>无限题目</span></li>
           <li><b>0</b><span>登录 / 安装</span></li>
         </ul>
-        <p class="hero__note">纯前端运行，进度不上传；手机、平板、电脑都能玩。经典模式 0 地雷，想玩纯数独也可以。每天还有一局全站同题（每日挑战）。</p>
+        <p class="hero__note">纯前端运行，进度不上传；手机、平板、电脑都能玩。进度自动保存在你的浏览器里，刷新也能接着玩。经典模式 0 地雷；每天还有一局全站同题（每日挑战）。</p>
         <div class="hero__quick">
           <h2>30 秒上手</h2>
           <ol>
             <li><span>1</span><div><b>选模式</b>经典 0 雷，简单 5 雷，困难 10 雷，17 数 12 雷。</div></li>
-            <li><span>2</span><div><b>填数独</b>每行、每列、每宫 1-9 不重复；红底数字表示附近雷数。</div></li>
-            <li><span>3</span><div><b>长按铲雷</b>相邻同宫至少 3 个正确数字，铲完雷再填完盘面。</div></li>
+            <li><span>2</span><div><b>填数独</b>每行、每列、每宫 1-9 不重复；左下角小数字是周围雷数。</div></li>
+            <li><span>3</span><div><b>长按铲雷</b>相邻同宫填满 3 格后，长按空格（或点铲雷键）铲雷。</div></li>
           </ol>
           <div class="chips"><span>🧩 经典</span><span>😊 简单</span><span>😈 困难</span><span>🔥 17 数</span></div>
         </div>
-      </div>
-      <div class="hero__game" id="game">
-        <div class="container">
-        <div class="header-row">
-            <button class="rules-btn" id="rules-btn">📖 规则</button>
-            <h2 class="game-title">💣 数独扫雷</h2>
-            <div style="width:60px;"></div>
-        </div>
-        <p class="subtitle">填数独 · 躲地雷 · 红底=相邻雷数警示 · 长按空格可铲雷</p>
-
-        <!-- 难度选择 -->
-        <div class="difficulty-selector">
-            <button class="diff-btn" data-diff="classic">🧩 经典</button>
-            <button class="diff-btn active" data-diff="easy">😊 简单</button>
-            <button class="diff-btn" data-diff="hard">😈 困难</button>
-            <button class="diff-btn" data-diff="17">🔥 17数</button>
-            <button class="diff-btn" data-diff="daily">📅 每日</button>
-        </div>
-
-        <!-- 游戏信息 -->
-        <div class="game-info">
-            <div class="info-item"><span class="icon">⏱</span><span>用时:</span><span class="value" id="timer">00:00</span></div>
-            <div class="info-item">
-                <span class="icon">💣</span>
-                <span>地雷:</span>
-                <span class="value" id="mine-count">0</span>
-            </div>
-            <div class="info-item">
-                <span class="icon">📝</span>
-                <span>已填:</span>
-                <span class="value" id="filled-count">0/0</span>
-            </div>
-            <div class="info-item">
-                <span class="icon">🪣</span>
-                <span>铲子:</span>
-                <span class="value" id="shovel-count">∞</span>
-            </div>
-        </div>
-
-        <!-- 数独网格（role=grid 宿主 + 81 个 gridcell 的 aria-label 由 renderGrid 动态写入） -->
-        <div class="sudoku-grid" id="sudoku-grid" role="grid" aria-label="数独棋盘 9×9"></div>
-
-        <!-- 颜色图例 -->
-        <div class="legend">
-            <span class="lg lg-given">白字=题目</span>
-            <span class="lg lg-player">绿字=已填</span>
-            <span class="lg lg-hint">红底=雷数警示</span>
-            <span class="lg lg-wrong">红字=错误</span>
-            <span class="lg lg-shoveled">蓝底=已铲雷</span>
-            <span class="lg lg-clue">小数字=初始数字周围雷数</span>
-        </div>
-
-        <!-- 数字键盘 + 缩略图 合并区域（同一个大方框） -->
-        <div class="numpad-thumbnail-area">
-            <div class="numpad" id="numpad">
-                <!-- 9个数字按钮，每个内嵌对应宫格的缩略图 -->
-            </div>
-        </div>
-
-        <!-- 操作按钮 -->
-        <div class="action-bar">
-            <button class="action-btn magnify-btn" id="magnify-btn">🔍 放大镜(0)</button>
-            <button class="action-btn mark-btn" id="mark-btn">✏️ 标记</button>
-            <button class="action-btn new-game" id="new-game-btn">🔄 新游戏</button>
-        </div>
-    </div>
-
-    <!-- 胜利弹窗 -->
-    <div class="modal-overlay" id="victory-modal">
-        <div class="modal">
-            <div class="trophy">🏆</div>
-            <h2>恭喜通关！</h2>
-            <p id="victory-msg">你成功完成了数独并避开了所有地雷！</p>
-            <button class="action-btn new-game" id="play-again-btn">🎮 再来一局</button>
-        </div>
-    </div>
-
-    <!-- 失败弹窗 -->
-    <div class="modal-overlay" id="fail-modal">
-        <div class="modal">
-            <div class="trophy" style="font-size:64px;">💥</div>
-            <h2 style="background: linear-gradient(90deg, #ff4444, #ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">踩雷了！</h2>
-            <p id="fail-msg">你填到了一个有地雷的格子，游戏结束！</p>
-            <button class="action-btn new-game" id="fail-retry-btn">🔄 重新挑战</button>
-        </div>
-    </div>
-
-    <!-- 规则弹窗 -->
-    <div class="modal-overlay" id="rules-modal">
-        <div class="modal rules-modal">
-            <div class="trophy" style="font-size:40px;">📖</div>
-            <h2>游戏规则</h2>
-            <div class="rules-content">
-                <p><strong>📚 名词说明</strong><br>· <strong>行 / 列</strong>：横向一排 9 格为「行」，纵向一列为「列」<br>· <strong>宫</strong>：被白色粗线围住的 3×3 共 9 个格子，整个盘面共有 9 个宫<br>· <strong>相邻格子</strong>：与某格上下左右及斜向紧挨的格子（最多 8 个，盘面边缘的格子更少）</p>
-                <p><strong>🎯 目标</strong><br>完成数独的同时，找出并铲除所有地雷。</p>
-                <p><strong>🎮 基本玩法</strong><br>· 像普通数独一样填数字（1-9），每行、每列、每个宫内数字不重复<br>· 只有题目初始数字格显示小数字 = 周围 8 格中的地雷数<br>· 玩家填入的数字不显示雷数，也不会生成红底雷提示<br>· 题目初始数字正好等于相邻雷数时，格子变红提醒你附近有雷<br>· 有雷的格子必须先铲除，才能填数字</p>
-                <p><strong>🪣 铲雷（长按）</strong><br>· 填数模式下点击选中一个空格子，长按它约半秒即可尝试铲雷<br>· 铲雷条件：与该雷相邻且同宫的格子中，至少有 3 个已填对的数字<br>· 铲雷成功后该格变蓝，并获得 1 个放大镜<br>· 铲雷次数不限</p>
-                <p><strong>🔍 放大镜</strong><br>· 铲雷成功可获得放大镜，点击"放大镜"按钮进入检查模式<br>· 点击一个已填满数字的宫，检查该宫内 9 个数字是否全部正确<br>· 全部正确：该宫变绿并显示✅；有错误：显示❌，错误数字标红<br>· 每次检查消耗 1 个放大镜</p>
-                <p><strong>✏️ 标记模式</strong><br>· 点击"标记"按钮进入标记模式<br>· 点击空格子选中，再点数字按钮添加候选标记（小数字）<br>· 再次点击已标记的数字可移除<br>· 回到填数模式填入数字后，同行、同列、同宫中相同的候选标记会自动清除</p>
-                <p><strong>💣 地雷提示</strong><br>· 只有题目初始数字格显示周围雷数，空格/玩家填入格不显示<br>· 题目初始数字等于该格相邻雷数时，整格变红<br>· 颜色说明：白字=题目 · 绿字=已填 · 红底=数字等于雷数 · 红字=错误 · 蓝底=已铲雷</p>
-                <p><strong>🏆 胜利条件</strong><br>· 铲除所有地雷，并正确填完所有空格</p>
-            </div>
-            <button class="action-btn new-game" id="rules-close-btn">知道了</button>
-        </div>
-    </div>
-
-    <!-- 自定义提示弹窗（替代 alert） -->
-    <div class="toast-overlay" id="toast-overlay">
-        <div class="toast-box">
-            <div class="toast-icon" id="toast-icon">💡</div>
-            <div class="toast-msg" id="toast-msg">提示信息</div>
-            <button class="toast-btn" id="toast-btn">确定</button>
-        </div>
-    </div>
-
-    
       </div>
     </div>
   </section>
@@ -209,12 +273,13 @@
       <h2>数独扫雷是什么？</h2>
       <p>它把两种经典玩法叠在一起：盘面仍然是标准 9×9 数独——每行、每列、每个 3×3 宫都要填入 1-9 且不重复；同时，部分空格下藏着地雷。你既要完成数独，又要在不踩雷的前提下把雷铲掉。</p>
       <p>只有题目初始数字格左下角显示小数字 = 周围 8 格地雷数；题目数字正好等于该数字时，格子变红。玩家填入的格子不显示雷数。铲雷需要条件——与该雷相邻且同宫的格子里，至少有 3 个已经填对的数字。填到地雷、或条件不满足硬铲，都会结束本局。</p>
+      <figure class="sm-fig"><img src="assets/illu-sweep.webp" alt="藏有地雷的数独棋盘插画：掀开的瓦片下是黄铜地雷" width="1536" height="1024" loading="lazy" decoding="async"><figcaption>先推理，再铲雷。</figcaption></figure>
 
       <h2>怎么玩：30 秒上手</h2>
       <ol class="steps">
-        <li><b>选模式。</b>经典 0 雷；简单 5 雷；困难 10 雷；17 数只有 17 个提示、12 颗雷。</li>
-        <li><b>填数字。</b>点格子，再点下方数字键；每行、每列、每宫 1-9 不重复。键盘 1-9、退格也能用。</li>
-        <li><b>看红底、长按铲雷。</b>数字等于周围雷数时格子变红；长按空格约半秒尝试铲雷，成功后格变蓝并 +1 放大镜。</li>
+        <li><b>选模式。</b>经典 0 雷；简单 5 雷；困难 10 雷；17 数提示数最少、12 颗雷。</li>
+        <li><b>填数字。</b>点格子，再点下方数字键；每行、每列、每宫 1-9 不重复；题目数字左下角的小数字是周围雷数。键盘 1-9、退格也能用。</li>
+        <li><b>看警示、铲雷。</b>题目数字等于周围雷数时格子加警示底色；相邻同宫填满 3 格后，长按空格（或点铲雷键）铲雷，成功后该格加青色勾并 +1 放大镜。</li>
         <li><b>通关。</b>铲完所有雷并填完盘面即胜利。放大镜可以检查一个已填满的宫是否正确。</li>
       </ol>
 
@@ -223,9 +288,9 @@
       <h2>四种难度 + 每日挑战</h2>
       <div class="mode-grid">
         <div class="mode"><h3>🧩 经典</h3><p>0 颗雷，纯数独。第一次来、或者只想安静推理，选它。</p></div>
-        <div class="mode"><h3>😊 简单</h3><p>5 颗雷，51 个提示。熟悉“填数 + 排雷”双重节奏。</p></div>
+        <div class="mode"><h3>😊 简单</h3><p>5 颗雷，51 个提示，附带 1 面护盾：第一次踩雷不会结束，雷会被暴露出来。</p></div>
         <div class="mode"><h3>😈 困难</h3><p>10 颗雷，36 个提示。推理和排雷一起上强度。</p></div>
-        <div class="mode"><h3>🔥 17 数</h3><p>仅 17 个提示、12 颗雷。给想被虐的硬核玩家。</p></div>
+        <div class="mode"><h3>🔥 17 数</h3><p>提示数最少的硬核模式，12 颗雷。</p></div>
         <div class="mode"><h3>📅 每日挑战</h3><p>全站同一天同一题，按北京时间日期固定；每天 0 点换题，和所有人做同一盘。</p></div>
       </div>
 
@@ -234,11 +299,11 @@
 
       <h2>常见问题</h2>
       <details><summary>数独扫雷和普通数独有什么区别？</summary><p>盘面仍遵守标准数独规则，但部分空格下藏有地雷；填到雷会结束游戏，需要先推理并铲雷。</p></details>
-      <details><summary>铲雷失败会怎样？</summary><p>如果与该雷相邻且同宫的格子里正确数字不足 3 个，铲雷失败并结束本局。长按没有雷的格子只会提示，不会惩罚。</p></details>
+      <details><summary>铲雷失败会怎样？</summary><p>如果与该雷相邻且同宫的格子里正确数字不足 3 个，铲雷失败并结束本局。长按没有雷的格子只会提示，不会惩罚。简单模式下第一次失误由护盾挡下并暴露雷位；相邻同宫填满 3 格之前，铲雷会被拦下，不会白送一局。</p></details>
       <details><summary>题目有唯一解吗？</summary><p>每一局都由程序现场生成，并在挖空时校验唯一解；不会出现多解盘面。</p></details>
       <details><summary>需要注册或付费吗？</summary><p>不需要。游戏完全在浏览器本地运行，免费、无需登录。</p></details>
       <details><summary>手机上能玩吗？</summary><p>可以，页面针对手机和平板做了响应式适配。</p></details>
-      <details><summary>游戏数据会上传吗？</summary><p>不会。游戏进度只存在当前页面内，刷新即重置；反馈只有你主动发邮件时才会发出。</p></details>
+      <details><summary>游戏数据会上传吗？</summary><p>不会。进度保存在你的浏览器本地（不上传服务器），刷新或重开浏览器都能接着玩；清除浏览器数据会丢。</p></details>
 
       <h2>延伸阅读</h2>
       <ul class="related">
@@ -286,1060 +351,1529 @@
 </footer>
 <a class="feedback-fab" href="feedback.html" aria-label="反馈与建议">💬 反馈</a>
 <script src="sudoku.js?v=4" defer></script>
-    <script>
-        // ============================================================
-        // 游戏主逻辑
-        // （sudoku.js 带 defer，本脚本在 DOMContentLoaded 后启动，保证算法函数已就绪）
-        // ============================================================
-
-        // 游戏状态
-        let state = {
-            puzzle: [],        // 题目（0=空格）
-            solution: [],      // 完整解
-            playerGrid: [],    // 玩家当前填的数字
-            mineMap: [],       // 地雷位置
-            hintMap: [],       // 提示数字（周围雷数）
-            selectedCell: null, // 当前选中的格子 {row, col}
-            selectedNum: null,  // 当前选中的数字（无选中格子时，点击数字按钮高亮该数字）
-            difficulty: 'easy',
-            mineCount: 0,
-            gameOver: false,
-            explodedCell: null, // 踩雷的格子 {row, col}
-            markMode: false,    // 标记模式
-            markGrid: null,     // 标记数字 {row: {col: Set<num>}}
-            magnifyCount: 0,    // 放大镜剩余次数
-            magnifyMax: 7,      // 放大镜上限
-            boxChecked: null,   // 宫检查状态 {boxIdx: 'correct'|'wrong'|null}
-            checkedErrors: null, // 检查出的错误 {row: {col: true}}
-            conflictGrid: null, // 数独语法冲突 {row: {col: true}}
-            shoveled: null,     // 已铲除地雷的格子（9x9 布尔数组，蓝色背景 + 绿✓）
-            noGuess: false      // 本局是否通过无猜校验
-        };
-
-        const gridEl = document.getElementById('sudoku-grid');
-        const mineCountEl = document.getElementById('mine-count');
-        const filledCountEl = document.getElementById('filled-count');
-        const shovelCountEl = document.getElementById('shovel-count');
-        const markBtn = document.getElementById('mark-btn');
-        const magnifyBtn = document.getElementById('magnify-btn');
-        const numpadEl = document.getElementById('numpad');
-        const victoryModal = document.getElementById('victory-modal');
-        const failModal = document.getElementById('fail-modal');
-        const victoryMsg = document.getElementById('victory-msg');
-        const failMsg = document.getElementById('fail-msg');
-        const toastOverlay = document.getElementById('toast-overlay');
-        const toastMsg = document.getElementById('toast-msg');
-        const toastIcon = document.getElementById('toast-icon');
-        const toastBtn = document.getElementById('toast-btn');
-
-        // ---------- 自定义弹窗（替代 alert） ----------
-
-        function showToast(msg, icon) {
-            toastIcon.textContent = icon || '💡';
-            toastMsg.textContent = msg;
-            toastOverlay.classList.add('show');
-        }
-
-        function hideToast() {
-            toastOverlay.classList.remove('show');
-        }
-
-        toastBtn.addEventListener('click', hideToast);
-        toastOverlay.addEventListener('click', (e) => {
-            if (e.target === toastOverlay) hideToast();
-        });
-
-        // 获取某个格子所在的3x3宫范围
-        function getBoxRange(row, col) {
-            const startRow = Math.floor(row / 3) * 3;
-            const startCol = Math.floor(col / 3) * 3;
-            return { startRow, startCol, endRow: startRow + 3, endCol: startCol + 3 };
-        }
-
-        // 获取某个格子周围8格中，在同一3x3宫内的邻居
-        function getNeighborsInBox(row, col) {
-            const box = getBoxRange(row, col);
-            const neighbors = [];
-            for (let dr = -1; dr <= 1; dr++) {
-                for (let dc = -1; dc <= 1; dc++) {
-                    if (dr === 0 && dc === 0) continue;
-                    const nr = row + dr;
-                    const nc = col + dc;
-                    if (nr >= box.startRow && nr < box.endRow &&
-                        nc >= box.startCol && nc < box.endCol &&
-                        nr >= 0 && nr < 9 && nc >= 0 && nc < 9) {
-                        neighbors.push([nr, nc]);
-                    }
-                }
-            }
-            return neighbors;
-        }
-
-        // 检查某个雷是否可以被铲除
-        function canShovelMine(row, col) {
-            if (!state.mineMap[row][col]) return false;
-
-            const neighbors = getNeighborsInBox(row, col);
-            let correctCount = 0;
-
-            for (const [nr, nc] of neighbors) {
-                if (state.playerGrid[nr][nc] !== 0 &&
-                    state.playerGrid[nr][nc] === state.solution[nr][nc]) {
-                    correctCount++;
-                }
-            }
-
-            return correctCount >= 3;
-        }
-
-        // 获取宫格索引 (0-8)
-        function getBoxIndex(row, col) {
-            return Math.floor(row / 3) * 3 + Math.floor(col / 3);
-        }
-
-        // 检查某个宫格是否所有格都填了数字
-        function isBoxFilled(boxIdx) {
-            const startRow = Math.floor(boxIdx / 3) * 3;
-            const startCol = (boxIdx % 3) * 3;
-            for (let r = startRow; r < startRow + 3; r++) {
-                for (let c = startCol; c < startCol + 3; c++) {
-                    if (state.puzzle[r][c] === 0 && state.playerGrid[r][c] === 0) {
-                        return false;
-                    }
-                }
-            }
-            return true;
-        }
-
-        // 检查某个宫格内所有数字是否正确
-        function checkBox(boxIdx) {
-            const startRow = Math.floor(boxIdx / 3) * 3;
-            const startCol = (boxIdx % 3) * 3;
-            let allCorrect = true;
-            const errors = {};
-
-            for (let r = startRow; r < startRow + 3; r++) {
-                for (let c = startCol; c < startCol + 3; c++) {
-                    if (state.puzzle[r][c] === 0) {
-                        if (state.playerGrid[r][c] !== state.solution[r][c]) {
-                            allCorrect = false;
-                            if (!errors[r]) errors[r] = {};
-                            errors[r][c] = true;
-                        }
-                    }
-                }
-            }
-
-            return { allCorrect, errors };
-        }
-
-        // ---------- 计时器 ----------
-        var timerEl = document.getElementById('timer');
-        var timerId = null;
-        var timerStart = 0;
-        var timerElapsed = 0;
-        function pad2(n) { return (n < 10 ? '0' : '') + n; }
-        function fmtTime(sec) {
-            sec = Math.max(0, Math.floor(sec || 0));
-            var h = Math.floor(sec / 3600);
-            var m = Math.floor((sec % 3600) / 60);
-            var s = sec % 60;
-            return h > 0 ? h + ':' + pad2(m) + ':' + pad2(s) : pad2(m) + ':' + pad2(s);
-        }
-        function tickTimer() {
-            if (!timerEl) return;
-            timerElapsed = Math.floor((Date.now() - timerStart) / 1000);
-            timerEl.textContent = fmtTime(timerElapsed);
-        }
-        function startTimer() {
-            if (timerId) { clearInterval(timerId); timerId = null; }
-            timerStart = Date.now();
-            timerElapsed = 0;
-            if (timerEl) timerEl.textContent = '00:00';
-            timerId = setInterval(tickTimer, 1000);
-        }
-        function stopTimer() {
-            if (timerId) { clearInterval(timerId); timerId = null; }
-            if (timerStart) tickTimer();
-        }
-
-        // ---------- 初始化游戏 ----------
-
-        function initGame(difficulty) {
-            state.difficulty = difficulty;
-            state.gameOver = false;
-            state.selectedCell = null;
-            state.selectedNum = null;
-            state.explodedCell = null;
-            state.markMode = false;
-            state.markGrid = Array.from({ length: 9 }, () => ({}));
-            state.boxChecked = {};
-            state.checkedErrors = Array.from({ length: 9 }, () => ({}));
-            state.conflictGrid = Array.from({ length: 9 }, () => ({}));
-            state.shoveled = Array.from({ length: 9 }, () => Array(9).fill(false));
-
-            // 放大镜模式重置
-            magnifyMode = false;
-            // 放大镜初始为0，每铲一个雷给一个，有上限
-            state.magnifyCount = 0;
-            switch (difficulty) {
-                case 'daily': state.magnifyMax = 5; break;
-                case 'easy': state.magnifyMax = 7; break;
-                case 'hard': state.magnifyMax = 5; break;
-                case '17': state.magnifyMax = 3; break;
-                default: state.magnifyMax = 7;
-            }
-
-            // 生成数独
-            const isDaily = difficulty === 'daily';
-            if (isDaily) setRng(mulberry32(dailySeed()));
-            const generated = generatePuzzle(difficulty);
-            const { puzzle, solution } = generated;
-            state.puzzle = puzzle;
-            state.solution = solution;
-
-            // 初始化玩家网格
-            state.playerGrid = puzzle.map(row => [...row]);
-
-            // 放置地雷
-            state.mineCount = getMineCount(difficulty);
-            state.mineMap = placeMines(puzzle, state.mineCount);
-            if (isDaily) setRng(Math.random);
-
-            // 计算提示
-            state.hintMap = calculateHints(state.mineMap);
-            state.noGuess = !!generated.noGuess && !!state.mineMap.noGuess;
-            recomputeConflicts();
-
-            // 更新UI
-            updateDifficultyButtons();
-            updateModeButtons();
-            renderGrid();
-            renderNumpad();
-            updateInfo();
-            updateMagnifyButton();
-            victoryModal.classList.remove('show');
-            failModal.classList.remove('show');
-            startTimer();
-        }
-
-        // ---------- 渲染网格 ----------
-
-        function renderGrid() {
-            gridEl.innerHTML = '';
-
-            // 计算选中格子的相关信息（用于高亮）
-            let selectedVal = null;
-            let selectedRow = -1;
-            let selectedCol = -1;
-            let selectedBoxStartRow = -1;
-            let selectedBoxStartCol = -1;
-
-            if (state.selectedCell) {
-                selectedRow = state.selectedCell.row;
-                selectedCol = state.selectedCell.col;
-                // 获取选中格子的值（优先 playerGrid，其次 puzzle）
-                const pv = state.playerGrid[selectedRow][selectedCol];
-                selectedVal = pv !== 0 ? pv : state.puzzle[selectedRow][selectedCol];
-                const box = getBoxRange(selectedRow, selectedCol);
-                selectedBoxStartRow = box.startRow;
-                selectedBoxStartCol = box.startCol;
-            }
-
-            for (let r = 0; r < 9; r++) {
-                for (let c = 0; c < 9; c++) {
-                    const cell = document.createElement('div');
-                    cell.className = 'cell';
-                    cell.dataset.row = r;
-                    cell.dataset.col = c;
-
-                    const isGiven = state.puzzle[r][c] !== 0;
-                    const playerVal = state.playerGrid[r][c];
-                    const marks = state.markGrid[r][c];
-
-                    // 同行/列/宫高亮
-                    if (selectedRow >= 0) {
-                        if (r === selectedRow || c === selectedCol ||
-                            (r >= selectedBoxStartRow && r < selectedBoxStartRow + 3 &&
-                             c >= selectedBoxStartCol && c < selectedBoxStartCol + 3)) {
-                            cell.classList.add('related');
-                        }
-                    }
-
-                    // 相同数字高亮（非0且非选中格本身）
-                    if (selectedVal !== null && selectedVal !== 0 &&
-                        !(r === selectedRow && c === selectedCol)) {
-                        const cellVal = isGiven ? state.puzzle[r][c] : playerVal;
-                        if (cellVal === selectedVal) {
-                            cell.classList.add('highlighted');
-                        }
-                    }
-
-                    // 无选中格子时，selectedNum 高亮所有包含该数字的格子
-                    if (state.selectedCell === null && state.selectedNum !== null) {
-                        const cellVal = isGiven ? state.puzzle[r][c] : playerVal;
-                        if (cellVal === state.selectedNum) {
-                            cell.classList.add('highlighted');
-                        }
-                    }
-
-                    // 显示数字
-                    if (isGiven) {
-                        cell.textContent = state.puzzle[r][c];
-                        cell.classList.add('given');
-                    } else if (playerVal !== 0) {
-                        cell.textContent = playerVal;
-                        cell.classList.add('player');
-                        // 检查出的错误标红（用 checked-wrong）
-                        if (state.checkedErrors[r] && state.checkedErrors[r][c]) {
-                            cell.classList.add('checked-wrong');
-                        }
-                        // 数独语法冲突标红（用 conflict）
-                        if (state.conflictGrid[r] && state.conflictGrid[r][c]) {
-                            cell.classList.add('conflict');
-                        }
-                    }
-
-                    // a11y：给格子可访问名称（行/列 + 当前值/状态）
-                    const cellValue = isGiven ? state.puzzle[r][c] : (playerVal !== 0 ? playerVal : null);
-                    let cellLabel = `第${r + 1}行 第${c + 1}列`;
-                    if (cellValue !== null) cellLabel += `，${isGiven ? '题目' : '已填'}${cellValue}`;
-                    if (state.puzzle[r][c] !== 0) cellLabel += `，相邻${state.hintMap[r][c]}颗雷`;
-                    if (state.shoveled[r][c]) cellLabel += '，已铲雷';
-                    cell.setAttribute('role', 'gridcell');
-                    cell.setAttribute('aria-label', cellLabel);
-
-                    // 有标记数字且没有大数字时，显示3x3 grid固定位置小数字
-                    if (marks && marks.size > 0 && playerVal === 0) {
-                        const compact = document.createElement('div');
-                        compact.className = 'marks-compact';
-                        for (let pos = 1; pos <= 9; pos++) {
-                            const span = document.createElement('span');
-                            span.className = 'mark-num';
-                            if (marks.has(pos)) {
-                                span.textContent = pos;
-                            }
-                            compact.appendChild(span);
-                        }
-                        cell.appendChild(compact);
-                    }
-
-                    // 红色提示：只对题目给定数字生效
-                    if (shouldShowHint(r, c, state.puzzle, state.playerGrid, state.hintMap)) {
-                        cell.classList.add('hint');
-                    }
-
-                    // 只有题目初始数字格显示周围雷数；玩家填入的格子不显示
-                    if (state.puzzle[r][c] !== 0) {
-                        const mineBadge = document.createElement('span');
-                        mineBadge.className = 'mine-badge' + (state.hintMap[r][c] === 0 ? ' zero' : '');
-                        mineBadge.textContent = state.hintMap[r][c];
-                        cell.appendChild(mineBadge);
-                    }
-
-                    // 放大镜检查结果：通过的宫整宫变绿，宫左上角显示✅/❌徽标
-                    const boxIdx = getBoxIndex(r, c);
-                    const boxState = state.boxChecked[boxIdx];
-                    if (boxState === 'correct') {
-                        cell.classList.add('box-correct');
-                    }
-                    if (boxState && r % 3 === 0 && c % 3 === 0) {
-                        cell.classList.add(boxState === 'correct' ? 'box-correct-tl' : 'box-wrong-tl');
-                    }
-
-                    // 已铲除地雷：蓝底 + 绿✓
-                    if (state.shoveled[r][c]) {
-                        cell.classList.add('shoveled');
-                    }
-
-                    // 踩雷爆炸效果
-                    if (state.explodedCell &&
-                        state.explodedCell.row === r &&
-                        state.explodedCell.col === c) {
-                        cell.classList.add('exploded');
-                        cell.textContent = '';
-                    }
-
-                    // 选中状态
-                    if (state.selectedCell &&
-                        state.selectedCell.row === r &&
-                        state.selectedCell.col === c) {
-                        cell.classList.add('selected');
-                    }
-
-                    // 标记模式：显示9宫格虚线（方便点击选中）
-                    if (state.markMode && !isGiven && playerVal === 0) {
-                        cell.classList.add('mark-mode');
-                        // 在标记模式下，如果已经有紧凑小数字，也显示虚线
-                        // 但不要覆盖紧凑小数字，所以只在无内容时加虚线
-                        if (!marks || marks.size === 0) {
-                            const markGrid = document.createElement('div');
-                            markGrid.className = 'mark-grid';
-                            for (let i = 1; i <= 9; i++) {
-                                const mc = document.createElement('div');
-                                mc.className = 'mark-cell';
-                                mc.dataset.num = i;
-                                markGrid.appendChild(mc);
-                            }
-                            cell.appendChild(markGrid);
-                        }
-                    }
-
-                    cell.addEventListener('click', () => onCellClick(r, c));
-
-                    // 长按铲雷：填数模式下按住空格子约0.6秒触发铲雷
-                    cell.addEventListener('pointerdown', (e) => {
-                        if (e.button !== 0) return;
-                        if (state.gameOver || state.markMode || magnifyMode) return;
-                        // 只有空格才可能藏雷，有数字的格子长按无意义
-                        if (state.puzzle[r][c] !== 0 || state.playerGrid[r][c] !== 0) return;
-                        cancelPressTimer();
-                        pressCellEl = cell;
-                        pressStartXY = { x: e.clientX, y: e.clientY };
-                        cell.classList.add('pressing');
-                        pressTimer = setTimeout(() => {
-                            pressTimer = null;
-                            if (pressCellEl) { pressCellEl.classList.remove('pressing'); pressCellEl = null; }
-                            tryShovel(r, c);
-                        }, 600);
-                    });
-                    cell.addEventListener('pointermove', (e) => {
-                        // 手指/鼠标移动超过10px视为滚动或拖动，取消长按
-                        if (pressTimer && pressStartXY &&
-                            Math.hypot(e.clientX - pressStartXY.x, e.clientY - pressStartXY.y) > 10) {
-                            cancelPressTimer();
-                        }
-                    });
-                    cell.addEventListener('pointerup', cancelPressTimer);
-                    cell.addEventListener('pointerleave', cancelPressTimer);
-                    cell.addEventListener('pointercancel', cancelPressTimer);
-
-                    gridEl.appendChild(cell);
-                }
-            }
-        }
-
-        // ---------- 渲染数字键盘（每个按钮内嵌对应数字的分布图） ----------
-
-        function renderNumpad() {
-            numpadEl.innerHTML = '';
-
-            // 获取选中格子的值（用于数字键盘高亮）
-            let selectedVal = null;
-            if (state.selectedCell) {
-                const { row, col } = state.selectedCell;
-                const pv = state.playerGrid[row][col];
-                selectedVal = pv !== 0 ? pv : state.puzzle[row][col];
-            }
-
-            for (let num = 1; num <= 9; num++) {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'num-btn-wrapper';
-                wrapper.dataset.num = num;
-
-                // 数字键盘高亮：选中格子的值等于该数字
-                if (selectedVal !== null && selectedVal !== 0 && selectedVal === num) {
-                    wrapper.classList.add('highlighted');
-                }
-
-                // 数字标签
-                const label = document.createElement('div');
-                label.className = 'num-label';
-                label.textContent = num;
-                wrapper.appendChild(label);
-
-                // 缩略图（3x3宫格分布图：每个小格代表一个3x3宫，该数字在宫中有出现则亮起）
-                const thumb = document.createElement('div');
-                thumb.className = 'num-thumb';
-
-                for (let bi = 0; bi < 9; bi++) {
-                    const tc = document.createElement('div');
-                    tc.className = 'nt-cell';
-                    // 检查该3x3宫中是否有数字 num
-                    const startRow = Math.floor(bi / 3) * 3;
-                    const startCol = (bi % 3) * 3;
-                    let found = false;
-                    for (let r = startRow; r < startRow + 3 && !found; r++) {
-                        for (let c = startCol; c < startCol + 3 && !found; c++) {
-                            const puzzleVal = state.puzzle[r][c];
-                            const playerVal = state.playerGrid[r][c];
-                            const cellVal = puzzleVal !== 0 ? puzzleVal : playerVal;
-                            if (cellVal === num) {
-                                found = true;
-                            }
-                        }
-                    }
-                    if (found) {
-                        tc.classList.add('filled');
-                    }
-                    thumb.appendChild(tc);
-                }
-
-                wrapper.appendChild(thumb);
-
-                // 点击整个 wrapper -> 无选中格子时选中该数字高亮，有选中格子时填数字
-                wrapper.addEventListener('click', (e) => {
-                    if (state.selectedCell === null) {
-                        // 无选中格子 -> 选中该数字，高亮所有包含该数字的格子
-                        state.selectedNum = num;
-                        renderGrid();
-                        renderNumpad();
-                    } else {
-                        placeNumber(num);
-                    }
-                });
-
-                numpadEl.appendChild(wrapper);
-            }
-
-            // 擦除按钮
-            const eraseWrapper = document.createElement('div');
-            eraseWrapper.className = 'num-btn-wrapper erase-wrapper';
-            const eraseLabel = document.createElement('div');
-            eraseLabel.className = 'num-label';
-            eraseLabel.textContent = '✕ 擦除';
-            eraseWrapper.appendChild(eraseLabel);
-            eraseWrapper.addEventListener('click', () => placeNumber(0));
-            numpadEl.appendChild(eraseWrapper);
-        }
-
-        // ---------- 放大镜模式 ----------
-
-        let magnifyMode = false;      // 放大镜模式
-        let magnifyHintShown = false; // 检查模式提示只弹一次
-        let shovelHintShown = false;  // 长按铲雷提示只弹一次
-
-        // ---------- 长按铲雷 ----------
-
-        let pressTimer = null;   // 长按计时器
-        let pressCellEl = null;  // 正在长按的格子元素
-        let pressStartXY = null; // 按下起点（用于判断是否移动）
-
-        function cancelPressTimer() {
-            if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
-            if (pressCellEl) { pressCellEl.classList.remove('pressing'); pressCellEl = null; }
-            pressStartXY = null;
-        }
-
-        // 切换放大镜模式
-        function toggleMagnifyMode() {
-            if (state.gameOver) return;
-            if (state.magnifyCount <= 0) {
-                showToast('🔍 放大镜用完了！铲雷成功可获得放大镜', '🔍');
-                return;
-            }
-            magnifyMode = !magnifyMode;
-            if (magnifyMode) {
-                state.markMode = false;
-                updateModeButtons();
-                // 提示只在第一次进入时弹出一次
-                if (!magnifyHintShown) {
-                    magnifyHintShown = true;
-                    showToast('🔍 检查模式：点击一个已填满数字的宫进行检查', '🔍');
-                }
-            }
-            renderGrid();
-            updateMagnifyButton();
-        }
-
-        // 在点击格子时处理放大镜检查
-        function tryMagnifyCell(row, col) {
-            if (state.gameOver) return;
-            if (state.magnifyCount <= 0) {
-                magnifyMode = false;
-                updateMagnifyButton();
-                renderGrid();
-                showToast('🔍 放大镜用完了！', '🔍');
-                return;
-            }
-
-            const boxIdx = getBoxIndex(row, col);
-
-            if (state.boxChecked[boxIdx]) {
-                showToast('该宫已经检查过了！', '✅');
-                magnifyMode = false;
-                updateMagnifyButton();
-                renderGrid();
-                return;
-            }
-
-            if (!isBoxFilled(boxIdx)) {
-                showToast('该宫还有空格未填，请先填满数字！', '📝');
-                magnifyMode = false;
-                updateMagnifyButton();
-                renderGrid();
-                return;
-            }
-
-            // 消耗放大镜
-            state.magnifyCount--;
-
-            // 检查宫格
-            const result = checkBox(boxIdx);
-            if (result.allCorrect) {
-                state.boxChecked[boxIdx] = 'correct';
-                showToast('✅ 检查通过！该宫内 9 个数字全部正确', '✅');
-            } else {
-                state.boxChecked[boxIdx] = 'wrong';
-                // 记录错误位置并统计
-                let errCount = 0;
-                for (const r in result.errors) {
-                    for (const c in result.errors[r]) {
-                        state.checkedErrors[r][c] = true;
-                        errCount++;
-                    }
-                }
-                showToast(`❌ 该宫有 ${errCount} 个错误数字，已标红显示`, '❌');
-            }
-
-            magnifyMode = false;
-            updateMagnifyButton();
-            renderNumpad();
-            renderGrid();
-        }
-
-        // ---------- 更新信息栏 ----------
-
-        function updateInfo() {
-            mineCountEl.textContent = state.mineCount;
-
-            let filled = 0;
-            let totalEmpty = 0;
-            for (let r = 0; r < 9; r++) {
-                for (let c = 0; c < 9; c++) {
-                    if (state.puzzle[r][c] === 0) {
-                        totalEmpty++;
-                        if (state.playerGrid[r][c] !== 0) {
-                            filled++;
-                        }
-                    }
-                }
-            }
-            filledCountEl.textContent = `${filled}/${totalEmpty}`;
-        }
-
-        // ---------- 更新难度按钮 ----------
-
-        function updateDifficultyButtons() {
-            document.querySelectorAll('.diff-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.diff === state.difficulty);
-            });
-        }
-
-        // ---------- 更新模式按钮 ----------
-
-        function updateModeButtons() {
-            // 标记按钮
-            if (state.markMode) {
-                markBtn.textContent = '✏️ 标记中';
-                markBtn.classList.add('active');
-            } else {
-                markBtn.textContent = '✏️ 标记';
-                markBtn.classList.remove('active');
-            }
-        }
-
-        // ---------- 更新放大镜按钮 ----------
-
-        function updateMagnifyButton() {
-            magnifyBtn.textContent = `🔍 放大镜(${state.magnifyCount})`;
-            if (state.magnifyCount > 0) {
-                magnifyBtn.classList.add('can-use');
-            } else {
-                magnifyBtn.classList.remove('can-use');
-            }
-            if (magnifyMode) {
-                magnifyBtn.classList.add('active');
-            } else {
-                magnifyBtn.classList.remove('active');
-            }
-        }
-
-        // ---------- 切换标记模式 ----------
-
-        function toggleMarkMode() {
-            if (state.gameOver) return;
-            state.markMode = !state.markMode;
-            if (state.markMode) {
-                magnifyMode = false;
-            }
-            state.selectedCell = null;
-            updateModeButtons();
-            updateMagnifyButton();
-            renderGrid();
-        }
-
-        // ---------- 标记数字（通过选中格子 + 键盘输入） ----------
-
-        function toggleMark(row, col, num) {
-            if (state.gameOver) return;
-            if (state.puzzle[row][col] !== 0) return; // 提示格不能标记
-            if (state.playerGrid[row][col] !== 0) return; // 有数字不能标记
-
-            if (!state.markGrid[row][col]) {
-                state.markGrid[row][col] = new Set();
-            }
-
-            if (state.markGrid[row][col].has(num)) {
-                state.markGrid[row][col].delete(num);
-                if (state.markGrid[row][col].size === 0) {
-                    delete state.markGrid[row][col];
-                }
-            } else {
-                state.markGrid[row][col].add(num);
-            }
-
-            renderGrid();
-        }
-
-        // 填入数字后，自动清除同行/同列/同宫中该数字的候选标记
-        function clearMarksAround(row, col, num) {
-            const box = getBoxRange(row, col);
-            for (let r = 0; r < 9; r++) {
-                for (let c = 0; c < 9; c++) {
-                    const sameRow = r === row;
-                    const sameCol = c === col;
-                    const sameBox = r >= box.startRow && r < box.endRow &&
-                                    c >= box.startCol && c < box.endCol;
-                    if (!sameRow && !sameCol && !sameBox) continue;
-
-                    const marks = state.markGrid[r][c];
-                    if (marks && marks.has(num)) {
-                        marks.delete(num);
-                        if (marks.size === 0) {
-                            delete state.markGrid[r][c];
-                        }
-                    }
-                }
-            }
-        }
-
-        // ---------- 点击格子 ----------
-
-        function onCellClick(row, col) {
-            if (state.gameOver) return;
-
-            // 放大镜模式
-            if (magnifyMode) {
-                tryMagnifyCell(row, col);
-                return;
-            }
-
-            // 标记模式：选中格子，等待键盘输入标记数字
-            if (state.markMode) {
-                if (state.puzzle[row][col] !== 0 || state.playerGrid[row][col] !== 0) {
-                    return; // 有数字的格不能标记
-                }
-                state.selectedCell = { row, col };
-                renderGrid();
-                return;
-            }
-
-            // 填数模式：选中格子（清除数字高亮）
-            state.selectedNum = null;
-            state.selectedCell = { row, col };
-            // 长按铲雷的操作提示只在第一次选中空格子时弹一次
-            if (!shovelHintShown && state.puzzle[row][col] === 0 && state.playerGrid[row][col] === 0) {
-                shovelHintShown = true;
-                showToast('💡 长按选中的空格子可尝试铲雷', '💡');
-            }
-            renderGrid();
-        }
-
-        // ---------- 铲子逻辑 ----------
-
-        function tryShovel(row, col) {
-            if (state.gameOver) return;
-            if (!state.mineMap[row][col]) {
-                showToast('🪣 这格没有地雷', '🪣');
-                return;
-            }
-
-            if (canShovelMine(row, col)) {
-                state.mineMap[row][col] = false;
-                state.shoveled[row][col] = true; // 已铲雷：蓝底 + 绿✓
-                state.mineCount--;
-                state.hintMap = calculateHints(state.mineMap);
-
-                // 每铲一个雷给一个放大镜（不超过上限）
-                if (state.magnifyCount < state.magnifyMax) {
-                    state.magnifyCount++;
-                }
-
-                showToast(
-                    state.mineCount === 0
-                        ? '🎉 所有地雷已清空！继续填完数独'
-                        : '🪣 铲雷成功！该格已标蓝，+1 放大镜',
-                    state.mineCount === 0 ? '🎉' : '🪣'
-                );
-
-                renderGrid();
-                renderNumpad();
-                updateInfo();
-                updateMagnifyButton();
-
-                if (checkVictory(state.puzzle, state.solution, state.playerGrid, state.mineMap)) {
-                    state.gameOver = true;
-                    renderGrid();
-                    updateInfo();
-                    showVictory();
-                }
-            } else {
-                state.gameOver = true;
-                state.explodedCell = { row, col };
-                renderGrid();
-                updateInfo();
-
-                failMsg.textContent = '💥 条件不满足！与该雷相邻且同宫的格子中，正确数字不足 3 个，铲雷失败！';
-                setTimeout(() => {
-                    stopTimer(); failModal.classList.add('show');
-                }, 500);
-            }
-        }
-
-        // 检查数独语法冲突（同行/列/宫是否有相同数字）
-        function recomputeConflicts() {
-            const grid = Array.from({ length: 9 }, () => ({}));
-            const cells = [];
-            for (let r = 0; r < 9; r++) {
-                for (let c = 0; c < 9; c++) {
-                    if (state.playerGrid[r][c] !== 0) {
-                        cells.push({ r, c, v: state.playerGrid[r][c], box: getBoxIndex(r, c) });
-                    }
-                }
-            }
-            const mark = (r, c) => { grid[r][c] = true; };
-            for (let i = 0; i < cells.length; i++) {
-                for (let j = i + 1; j < cells.length; j++) {
-                    const a = cells[i], b = cells[j];
-                    if (a.v !== b.v) continue;
-                    if (a.r === b.r || a.c === b.c || a.box === b.box) {
-                        mark(a.r, a.c);
-                        mark(b.r, b.c);
-                    }
-                }
-            }
-            state.conflictGrid = grid;
-        }
-
-        function hasSudokuConflict(row, col, num) {
-            if (num === 0) return false;
-            // 检查行
-            for (let c = 0; c < 9; c++) {
-                if (c === col) continue;
-                const val = state.puzzle[row][c] !== 0 ? state.puzzle[row][c] : state.playerGrid[row][c];
-                if (val === num) return true;
-            }
-            // 检查列
-            for (let r = 0; r < 9; r++) {
-                if (r === row) continue;
-                const val = state.puzzle[r][col] !== 0 ? state.puzzle[r][col] : state.playerGrid[r][col];
-                if (val === num) return true;
-            }
-            // 检查宫
-            const box = getBoxRange(row, col);
-            for (let r = box.startRow; r < box.endRow; r++) {
-                for (let c = box.startCol; c < box.endCol; c++) {
-                    if (r === row && c === col) continue;
-                    const val = state.puzzle[r][c] !== 0 ? state.puzzle[r][c] : state.playerGrid[r][c];
-                    if (val === num) return true;
-                }
-            }
-            return false;
-        }
-
-        // ---------- 填数字 / 标记数字 ----------
-
-        function placeNumber(num) {
-            if (state.gameOver) return;
-
-            // 标记模式下：给选中的格子添加/移除标记数字
-            if (state.markMode) {
-                if (!state.selectedCell) {
-                    showToast('请先点击一个空格子，再点数字来标记', '✏️');
-                    return;
-                }
-                const { row, col } = state.selectedCell;
-                if (state.puzzle[row][col] !== 0) return;
-                if (state.playerGrid[row][col] !== 0) return;
-
-                if (num === 0) {
-                    // 擦除：清除该格所有标记
-                    if (state.markGrid[row][col]) {
-                        delete state.markGrid[row][col];
-                        renderGrid();
-                    }
-                    return;
-                }
-
-                toggleMark(row, col, num);
-                return;
-            }
-
-            // 填数模式
-            if (!state.selectedCell) return;
-
-            const { row, col } = state.selectedCell;
-
-            if (state.puzzle[row][col] !== 0) return;
-
-            // 有标记数字时，填大数字会清除标记
-            if (state.markGrid[row][col]) {
-                delete state.markGrid[row][col];
-            }
-
-            // 如果该格有雷，踩雷！（擦除操作不触发）
-            if (num !== 0 && state.mineMap[row][col]) {
-                state.gameOver = true;
-                state.explodedCell = { row, col };
-                renderGrid();
-                updateInfo();
-
-                failMsg.textContent = '💥 你填到了一个有地雷的格子，游戏结束！';
-                setTimeout(() => {
-                    stopTimer(); failModal.classList.add('show');
-                }, 500);
-                return;
-            }
-
-            // 安全，填入数字
-            state.playerGrid[row][col] = num;
-
-            // 清除该格旧的冲突标记
-            if (state.conflictGrid[row] && state.conflictGrid[row][col]) {
-                delete state.conflictGrid[row][col];
-            }
-
-            if (num !== 0) {
-                // 自动清除同行/同列/同宫中该数字的候选标记
-                clearMarksAround(row, col, num);
-            }
-            recomputeConflicts();
-
-            // 检查胜利
-            if (checkVictory(state.puzzle, state.solution, state.playerGrid, state.mineMap)) {
-                state.gameOver = true;
-                renderGrid();
-                updateInfo();
-                showVictory();
-                return;
-            }
-
-            renderGrid();
-            renderNumpad();
-            updateInfo();
-        }
-
-        // ---------- 胜利弹窗 ----------
-
-        function showVictory() {
-            const diffNames = { classic: '经典', easy: '简单', hard: '困难', '17': '17数', daily: '每日挑战' };
-            victoryMsg.textContent = state.difficulty === 'classic' ? '难度：经典 | 数独完成！' : `难度：${diffNames[state.difficulty]} | 所有地雷已铲除，数独完成！`;
-            var bestKey = state.difficulty === 'daily' ? 'sudoku-best-daily-' + dailySeed() : 'sudoku-best-' + state.difficulty;
-            var best = 0;
-            try { best = parseInt(localStorage.getItem(bestKey) || '0', 10) || 0; } catch (e) {}
-            var isBest = !best || timerElapsed < best;
-            if (isBest) { try { localStorage.setItem(bestKey, String(timerElapsed)); } catch (e) {} best = timerElapsed; }
-            victoryMsg.textContent += ' | 用时 ' + fmtTime(timerElapsed) + (isBest ? ' · 新纪录' : ' · 最佳 ' + fmtTime(best));
-            victoryModal.classList.add('show');
-        }
-
-        // ---------- 键盘支持 ----------
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key >= '1' && e.key <= '9') {
-                placeNumber(parseInt(e.key));
-            } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
-                placeNumber(0);
-            } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown' ||
-                       e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-                e.preventDefault();
-                if (!state.selectedCell) {
-                    state.selectedCell = { row: 0, col: 0 };
-                } else {
-                    let { row, col } = state.selectedCell;
-                    if (e.key === 'ArrowUp') row = Math.max(0, row - 1);
-                    if (e.key === 'ArrowDown') row = Math.min(8, row + 1);
-                    if (e.key === 'ArrowLeft') col = Math.max(0, col - 1);
-                    if (e.key === 'ArrowRight') col = Math.min(8, col + 1);
-                    state.selectedCell = { row, col };
-                }
-                renderGrid();
-            }
-        });
-
-        // ---------- 事件绑定 ----------
-
-        // 难度按钮
-        document.querySelectorAll('.diff-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                initGame(btn.dataset.diff);
-            });
-        });
-
-        // 标记按钮
-        document.getElementById('mark-btn').addEventListener('click', toggleMarkMode);
-
-        // 长按铲雷期间屏蔽右键/长按菜单（触屏长按会弹出）
-        gridEl.addEventListener('contextmenu', (e) => e.preventDefault());
-
-        // 放大镜按钮
-        document.getElementById('magnify-btn').addEventListener('click', toggleMagnifyMode);
-
-        // 新游戏
-        document.getElementById('new-game-btn').addEventListener('click', () => {
-            initGame(state.difficulty);
-        });
-
-        // 再来一局
-        document.getElementById('play-again-btn').addEventListener('click', () => {
-            initGame(state.difficulty);
-        });
-
-        // 失败重试
-        document.getElementById('fail-retry-btn').addEventListener('click', () => {
-            initGame(state.difficulty);
-        });
-
-        // 规则弹窗
-        const rulesModal = document.getElementById('rules-modal');
-        document.getElementById('rules-btn').addEventListener('click', () => {
-            rulesModal.classList.add('show');
-        });
-        document.getElementById('rules-close-btn').addEventListener('click', () => {
-            rulesModal.classList.remove('show');
-        });
-        rulesModal.addEventListener('click', (e) => {
-            if (e.target === rulesModal) rulesModal.classList.remove('show');
-        });
-
-        // ---------- 启动游戏 ----------
-        // sudoku.js 为 defer 脚本：defer 脚本在 DOMContentLoaded 事件前执行，
-        // 因此这里监听 DOMContentLoaded 即可保证 generatePuzzle 等函数已定义。
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => initGame('easy'));
-        } else {
-            initGame('easy');
-        }
-    </script>
-
 <script>
+// ============================================================
+// 数独扫雷 · 游戏主逻辑（「深夜排雷图」改版）
+// 增量渲染（buildGrid 一次 + updateCell/updateAll）· 刷新续玩存档 · 撤销/护盾/疑雷旗
+// 铲雷门槛 n/3 + 两击确认 · 每日连胜/战绩/成就 · 全键盘可玩 · 状态槽行内反馈
+// 借鉴署名：撤销快捷键守卫借鉴 super-sudoku (MIT)，计时第一步开始借鉴 vue-minesweeper (MIT)，
+// 败局全揭示借鉴 emoji-minesweeper (MIT)，纸屑参数参考 canvas-confetti (ISC, 自写未引库)。
+// ============================================================
 (function () {
-  var btn = document.getElementById('share-btn');
-  if (!btn) return;
-  btn.addEventListener('click', function () {
-    var data = { title: '数独扫雷', text: '数独 + 扫雷，来试试这局会不会炸！', url: location.href };
-    if (navigator.share) {
-      navigator.share(data).catch(function () {});
-      return;
+'use strict';
+
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SAVE_KEY = 'sudoku-save-v1';
+var DAILY_KEY = 'sudoku-daily-log-v1';
+var STATS_KEY = 'sudoku-stats-v1';
+var UNDO_LIMIT = 30, PRESS_MS = 600, ARMED_MS = 4000, STATUS_TTL = 2200, STATUS_OUT = 240;
+var DIFF_NAMES = { classic: '经典', easy: '简单', hard: '困难', '17': '17数', daily: '每日' };
+var MAG_MAX = { classic: 7, easy: 7, hard: 5, '17': 3, daily: 5 };
+var ACH = [
+  { id: 'first',    t: '首胜',            d: '完成任意一局' },
+  { id: 'classic',  t: '经典通关',        d: '完成一局经典（0 雷）' },
+  { id: 'hard',     t: '困难通关',        d: '完成一局困难' },
+  { id: '17',       t: '17数通关',        d: '完成一局 17数' },
+  { id: 'nocheck',  t: '裸铲通关',        d: '雷区模式不用检查通关' },
+  { id: 'fast',     t: '闪电手',          d: '5 分钟内通关雷区模式' },
+  { id: 'streak3',  t: '连胜 3 天',       d: '每日挑战连胜 3 天' },
+  { id: 'streak7',  t: '连胜 7 天',       d: '每日挑战连胜 7 天' }
+];
+
+// ---------- DOM ----------
+var $ = function (id) { return document.getElementById(id); };
+var cardEl = $('game-card'), boardEl = $('sudoku-grid'), numpadEl = $('numpad');
+var timerEl = $('timer'), mineEl = $('mine-count'), flagEl = $('flag-count'), filledEl = $('filled-count');
+var shieldEl = $('hud-shield'), shieldTxt = $('shield-txt'), streakEl = $('hud-streak'), streakTxt = $('streak-txt');
+var statusEl = $('sm-status'), progressEl = $('sm-progress');
+var progressFill = progressEl ? progressEl.querySelector('i') : null;
+var digBtn = $('dig-btn'), digMeter = $('dig-meter'), undoBtn = $('undo-btn'), noteBtn = $('note-btn');
+var flagBtn = $('flag-btn'), checkBtn = $('check-btn'), checkCount = $('check-count'), newBtn = $('new-btn');
+var toolsEl = $('sm-tools');
+var overlays = {
+  victory: $('victory-modal'), fail: $('fail-modal'), shield: $('shield-modal'),
+  rules: $('rules-modal'), stats: $('stats-modal'), confirm: $('confirm-modal')
+};
+
+// ---------- 状态 ----------
+var state = {
+  difficulty: 'easy', seed: 0,
+  puzzle: [], solution: [], playerGrid: [], mineMap: [], hintMap: [],
+  dug: [], flags: [], exposed: [], revealed: [], marks: [],
+  conflict: [], checkedErr: [], boxChecked: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+  selected: null, selectedNum: null,
+  markMode: false, flagMode: false, magnifyMode: false,
+  magnifyCount: 0, magnifyMax: 7, magnifyUsed: 0,
+  shield: 0, usedShield: false, noGuess: false,
+  mineCount: 0, totalEmpty: 0,
+  gameOver: false, exploded: null, lastMove: null,
+  undo: [], moves: 0, undoUsed: 0
+};
+var smEnded = false, generating = false, genEpoch = 0, dealActive = false, restored = false;
+var focusIdx = 0, cellEls = [], numKeys = [];
+var pressTimer = null, pressCell = null, pressXY = null;
+var armed = false, armedTimer = null, armedCell = null;
+var saveTimer = null, statusTimer = null, statusOutTimer = null;
+var magnifyHintShown = false, pencilHintShown = false, shovelHintShown = false;
+var timerId = null, timerOn = false, timerBase = 0, timerStamp = 0, firstAction = false;
+
+// ---------- 小工具 ----------
+function mkNum() { return Array.from({ length: 9 }, function () { return Array(9).fill(0); }); }
+function mkBool() { return Array.from({ length: 9 }, function () { return Array(9).fill(false); }); }
+function mkNull() { return Array.from({ length: 9 }, function () { return Array(9).fill(null); }); }
+function mkObj() { return Array.from({ length: 9 }, function () { return {}; }); }
+function boxOf(r, c) { return Math.floor(r / 3) * 3 + Math.floor(c / 3); }
+function boxRange(r, c) {
+  return { sr: Math.floor(r / 3) * 3, sc: Math.floor(c / 3) * 3 };
+}
+function nbrBox(r, c) { // 相邻且同宫的 8 邻格
+  var b = boxRange(r, c), out = [];
+  for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
+    if (!dr && !dc) continue;
+    var nr = r + dr, nc = c + dc;
+    if (nr >= b.sr && nr < b.sr + 3 && nc >= b.sc && nc < b.sc + 3) out.push([nr, nc]);
+  }
+  return out;
+}
+function filledAround(r, c) { // 相邻同宫已填格数（playerGrid 非 0 即算，含题目格——绝不显示正确数，防 oracle 泄解）
+  var n = 0;
+  nbrBox(r, c).forEach(function (p) { if (state.playerGrid[p[0]][p[1]] !== 0) n++; });
+  return n;
+}
+function correctAround(r, c) { // 相邻同宫已填对的格数（铲雷成败判定，不展示）
+  var n = 0;
+  nbrBox(r, c).forEach(function (p) {
+    var nr = p[0], nc = p[1];
+    if (state.playerGrid[nr][nc] !== 0 && state.playerGrid[nr][nc] === state.solution[nr][nc]) n++;
+  });
+  return n;
+}
+function filledCount() {
+  if (!state.puzzle || state.puzzle.length !== 9) return 0; // 布雷中（生成前）盘面尚未就绪
+  var n = 0;
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++)
+    if (state.puzzle[r][c] === 0 && state.playerGrid[r][c] !== 0) n++;
+  return n;
+}
+function countFlags() {
+  if (!state.flags || state.flags.length !== 9) return 0;
+  var n = 0;
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) if (state.flags[r][c]) n++;
+  return n;
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function fmtTime(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h > 0 ? h + ':' + pad2(m) + ':' + pad2(s) : pad2(m) + ':' + pad2(s);
+}
+
+// ---------- 状态槽（M14：写入 fade-in 120ms，默认 2.2s 后 fade-out 240ms 清空；persist 常驻） ----------
+function statusSet(msg, kind, persist) {
+  if (!statusEl) return;
+  clearTimeout(statusTimer); clearTimeout(statusOutTimer);
+  statusEl.textContent = msg;
+  statusEl.classList.remove('is-out');
+  statusEl.classList.toggle('is-good', kind === 'is-good');
+  statusEl.classList.toggle('is-bad', kind === 'is-bad');
+  statusEl.classList.remove('sm-pulse');
+  void statusEl.offsetWidth; // 重启动画
+  statusEl.classList.add('sm-pulse');
+  if (!persist) {
+    statusTimer = setTimeout(function () {
+      statusEl.classList.add('is-out');
+      statusOutTimer = setTimeout(function () {
+        statusEl.textContent = '';
+        statusEl.className = 'sm-status';
+      }, STATUS_OUT);
+    }, STATUS_TTL);
+  }
+}
+function statusClear() {
+  clearTimeout(statusTimer); clearTimeout(statusOutTimer);
+  statusEl.textContent = '';
+  statusEl.className = 'sm-status';
+}
+
+// ---------- 计时（第一步交互才开始走表；hidden 自动暂停；恢复的局从存档 elapsed 继续） ----------
+function currentElapsed() { return timerBase + (timerStamp ? (Date.now() - timerStamp) / 1000 : 0); }
+function tickClock() { timerEl.textContent = fmtTime(Math.floor(currentElapsed())); }
+function resumeClockIfPossible() {
+  if (!firstAction || state.gameOver || generating || openOverlayEl || document.hidden || timerOn) return;
+  timerOn = true; timerStamp = Date.now();
+  timerId = setInterval(tickClock, 1000); tickClock();
+}
+function pauseClock() {
+  if (!timerOn) return;
+  timerOn = false;
+  if (timerStamp) { timerBase += (Date.now() - timerStamp) / 1000; timerStamp = 0; }
+  clearInterval(timerId); timerId = null; tickClock();
+}
+function startClockIfNeeded() { firstAction = true; resumeClockIfPossible(); }
+
+// ---------- 存档（G1：动作后 250ms 防抖写；hidden/pagehide 立即写；终局三件套防复活） ----------
+function serializeMarks() {
+  var out = {};
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) {
+    var s = state.marks[r][c];
+    if (s && s.size) out[r + ',' + c] = Array.from(s).sort(function (a, b) { return a - b; });
+  }
+  return out;
+}
+function compactUndo(e) {
+  var o = { t: e.t, r: e.r, c: e.c };
+  if (e.t === 'fill') { o.prev = e.prev; o.ownMarks = e.ownMarks; o.cleared = e.cleared; }
+  if (e.t === 'erase') { o.prev = e.prev; }
+  if (e.t === 'mark') { o.n = e.n; o.added = e.added; }
+  if (e.t === 'markerase') { o.prev = e.prev; }
+  if (e.t === 'flag') { o.added = e.added; }
+  if (e.t === 'dig') { o.mag = e.mag; }
+  return o;
+}
+function saveGameNow() {
+  if (smEnded || generating) return;
+  if (!state.puzzle || state.puzzle.length !== 9) return;
+  var flat = function (g) { var a = []; for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) a.push(g[r][c] ? 1 : 0); return a; };
+  var flatV = function (g) { var a = []; for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) a.push(g[r][c]); return a; };
+  var errs = [];
+  for (var r2 = 0; r2 < 9; r2++) for (var c2 = 0; c2 < 9; c2++) if (state.checkedErr[r2][c2]) errs.push(r2 + ',' + c2);
+  var payload = {
+    v: 1, difficulty: state.difficulty, seed: state.seed,
+    puzzle: flatV(state.puzzle), solution: flatV(state.solution),
+    mines: flat(state.mineMap), dug: flat(state.dug), flags: flat(state.flags), exposed: flat(state.exposed),
+    grid: flatV(state.playerGrid),
+    marks: serializeMarks(),
+    boxChecked: state.boxChecked.slice(),
+    checkedErrors: errs,
+    magnifyCount: state.magnifyCount, magnifyMax: state.magnifyMax, magnifyUsed: state.magnifyUsed,
+    shield: state.shield, usedShield: state.usedShield, noGuess: state.noGuess,
+    elapsed: Math.floor(currentElapsed()), moves: state.moves, undoUsed: state.undoUsed,
+    undo: state.undo.slice(-UNDO_LIMIT).map(compactUndo),
+    savedAt: new Date().toISOString()
+  };
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(payload)); } catch (e) { /* 存储满/禁用：静默 */ }
+}
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveGameNow, 250);
+}
+function flushSave() { clearTimeout(saveTimer); saveGameNow(); }
+function endGameNow() { // 终局三件套：取消挂起的写盘、清掉存档、置终局标志
+  clearTimeout(saveTimer);
+  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+  smEnded = true;
+}
+
+// ---------- 存档恢复（全部校验通过才恢复，否则静默丢弃开新局） ----------
+function to9x9(a) {
+  var g = mkNum();
+  for (var i = 0; i < 81; i++) g[Math.floor(i / 9)][i % 9] = a[i];
+  return g;
+}
+function to9x9b(a) {
+  var g = mkBool();
+  for (var i = 0; i < 81; i++) g[Math.floor(i / 9)][i % 9] = a[i] === 1;
+  return g;
+}
+function validateSave(o) {
+  if (!o || typeof o !== 'object' || o.v !== 1) return null;
+  if (['classic', 'easy', 'hard', '17', 'daily'].indexOf(o.difficulty) < 0) return null;
+  var ints81 = function (a, lo, hi) {
+    return Array.isArray(a) && a.length === 81 &&
+      a.every(function (x) { return Number.isInteger(x) && x >= lo && x <= hi; });
+  };
+  if (!ints81(o.puzzle, 0, 9) || !ints81(o.solution, 1, 9) || !ints81(o.grid, 0, 9)) return null;
+  for (var k = 0; k < 4; k++) {
+    var key = ['mines', 'dug', 'flags', 'exposed'][k];
+    if (!ints81(o[key], 0, 1)) return null;
+  }
+  // solution 每行是 1–9 排列
+  for (var r = 0; r < 9; r++) {
+    var row = [];
+    for (var c = 0; c < 9; c++) row.push(o.solution[r * 9 + c]);
+    if (row.slice().sort(function (a, b) { return a - b; }).join('') !== '123456789') return null;
+  }
+  // puzzle 的题目位与 solution 一致
+  for (var i = 0; i < 81; i++) if (o.puzzle[i] !== 0 && o.puzzle[i] !== o.solution[i]) return null;
+  if (o.difficulty === 'daily' && o.seed !== dailySeed()) return null;
+  if (!Array.isArray(o.boxChecked) || o.boxChecked.length !== 9 ||
+      !o.boxChecked.every(function (x) { return x === 0 || x === 1 || x === 2; })) return null;
+  if (!Array.isArray(o.checkedErrors) ||
+      !o.checkedErrors.every(function (s) { return typeof s === 'string' && /^\d,\d$/.test(s); })) return null;
+  if (o.magnifyMax !== MAG_MAX[o.difficulty]) return null;
+  if (!Number.isInteger(o.magnifyCount) || o.magnifyCount < 0 || o.magnifyCount > o.magnifyMax) return null;
+  if (!Number.isInteger(o.elapsed) || o.elapsed < 0 || o.elapsed > 86400 * 7) return null;
+  if (!Number.isInteger(o.moves) || o.moves < 0 || o.moves > 100000) return null;
+  if (o.shield !== 0 && o.shield !== 1) return null;
+  if (o.difficulty !== 'easy' && o.shield !== 0) return null;
+  if (o.magnifyUsed !== undefined && (!Number.isInteger(o.magnifyUsed) || o.magnifyUsed < 0)) return null;
+  for (var j = 0; j < 81; j++) {
+    var rr = Math.floor(j / 9), cc = j % 9;
+    if (o.puzzle[j] !== 0 && o.grid[j] !== o.puzzle[j]) return null;               // 题目位不可改
+    if (o.mines[j] === 1 && !o.dug[j] && o.grid[j] !== 0) return null;             // 没铲的雷格不可能有数
+    if (o.dug[j] === 1 && o.mines[j] !== 1) return null;                           // 只能铲雷格
+    if (o.exposed[j] === 1 && o.mines[j] !== 1) return null;                       // 暴露的必是雷
+    if (o.flags[j] === 1 && (o.grid[j] !== 0 || o.dug[j] === 1)) return null;      // 旗只对空格
+  }
+  if (o.marks !== undefined && (typeof o.marks !== 'object' || o.marks === null || Array.isArray(o.marks))) return null;
+  if (o.marks) {
+    for (var mk in o.marks) {
+      if (!/^\d,\d$/.test(mk)) return null;
+      var arr = o.marks[mk];
+      if (!Array.isArray(arr) || !arr.length ||
+          !arr.every(function (x) { return Number.isInteger(x) && x >= 1 && x <= 9; }) ||
+          new Set(arr).size !== arr.length) return null;
+      var parts = mk.split(',');
+      if (o.grid[+parts[0] * 9 + +parts[1]] !== 0) return null;                    // 笔记只在空格
     }
-    var done = function () { btn.textContent = '链接已复制'; setTimeout(function () { btn.textContent = '分享'; }, 1600); };
+  }
+  if (o.undo !== undefined && !Array.isArray(o.undo)) return null;
+  if (o.undo && o.undo.length > 60) return null;
+  return o;
+}
+function sanitizeUndo(list) {
+  var out = [];
+  (list || []).forEach(function (e) {
+    if (!e || typeof e !== 'object') return;
+    if (['fill', 'erase', 'mark', 'markerase', 'flag', 'dig'].indexOf(e.t) < 0) return;
+    var r = e.r | 0, c = e.c | 0;
+    if (r < 0 || r > 8 || c < 0 || c > 8) return;
+    out.push(e);
+  });
+  return out.slice(-UNDO_LIMIT);
+}
+function tryRestore() {
+  var raw = null;
+  try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { return false; }
+  if (!raw) return false;
+  var o = null;
+  try { o = JSON.parse(raw); } catch (e) { try { localStorage.removeItem(SAVE_KEY); } catch (e2) {} return false; }
+  if (!validateSave(o)) { try { localStorage.removeItem(SAVE_KEY); } catch (e3) {} return false; }
+  applySave(o);
+  return true;
+}
+function applySave(o) {
+  smEnded = false; generating = false; restored = true;
+  state.difficulty = o.difficulty;
+  state.seed = o.seed || 0;
+  state.puzzle = to9x9(o.puzzle); state.solution = to9x9(o.solution);
+  state.playerGrid = to9x9(o.grid);
+  state.mineMap = to9x9b(o.mines); state.dug = to9x9b(o.dug);
+  state.flags = to9x9b(o.flags); state.exposed = to9x9b(o.exposed); state.revealed = mkBool();
+  state.marks = mkNull();
+  var mk;
+  for (mk in (o.marks || {})) {
+    var p = mk.split(',');
+    state.marks[+p[0]][+p[1]] = new Set(o.marks[mk]);
+  }
+  state.hintMap = calculateHints(state.mineMap); // 徽标读数依赖 hintMap，恢复时重算
+  recomputeConflicts();
+  state.boxChecked = o.boxChecked.slice();
+  state.checkedErr = mkObj();
+  (o.checkedErrors || []).forEach(function (s) {
+    var q = s.split(','); state.checkedErr[+q[0]][+q[1]] = true;
+  });
+  state.magnifyCount = o.magnifyCount; state.magnifyMax = o.magnifyMax;
+  state.magnifyUsed = o.magnifyUsed || 0;
+  state.shield = o.shield; state.usedShield = !!o.usedShield; state.noGuess = !!o.noGuess;
+  state.undo = sanitizeUndo(o.undo); state.moves = o.moves || 0;
+  state.undoUsed = o.undoUsed || 0;
+  timerBase = o.elapsed || 0; timerStamp = 0; timerOn = false;
+  firstAction = (o.moves || 0) > 0 || (o.elapsed || 0) > 0;
+  state.mineCount = 0; state.totalEmpty = 0;
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) {
+    if (state.mineMap[r][c] && !state.dug[r][c]) state.mineCount++;
+    if (state.puzzle[r][c] === 0) state.totalEmpty++;
+  }
+  state.selected = null; state.selectedNum = null;
+  state.markMode = false; state.flagMode = false; state.magnifyMode = false;
+  state.gameOver = false; state.exploded = null; state.lastMove = null;
+  focusIdx = 0;
+  syncModeUI();
+  dealActive = true;
+  buildGrid();
+  updateAll();
+  setTimeout(clearDeal, 900);
+  statusSet('已恢复上局 · 继续', '', true);
+  saveGameNow();
+  resumeClockIfPossible();
+}
+
+// ---------- 每日连胜 / 战绩 / 成就（G4） ----------
+function readJSON(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { return {}; }
+}
+function writeJSON(key, obj) {
+  try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+}
+function prevDay(seed) {
+  var y = Math.floor(seed / 10000), m = Math.floor(seed / 100) % 100, d = seed % 100;
+  var dt = new Date(Date.UTC(y, m - 1, d) - 86400000);
+  return dt.getUTCFullYear() * 10000 + (dt.getUTCMonth() + 1) * 100 + dt.getUTCDate();
+}
+function nextDay(seed) {
+  var y = Math.floor(seed / 10000), m = Math.floor(seed / 100) % 100, d = seed % 100;
+  var dt = new Date(Date.UTC(y, m - 1, d) + 86400000);
+  return dt.getUTCFullYear() * 10000 + (dt.getUTCMonth() + 1) * 100 + dt.getUTCDate();
+}
+function currentStreak() { // 今天未完成则从昨天起算（不清零）
+  var log = readJSON(DAILY_KEY);
+  var seed = dailySeed();
+  if (!log[String(seed)]) seed = prevDay(seed);
+  var n = 0;
+  while (log[String(seed)]) { n++; seed = prevDay(seed); }
+  return n;
+}
+function maxStreak() {
+  var log = readJSON(DAILY_KEY);
+  var keys = Object.keys(log).filter(function (k) { return /^\d{8}$/.test(k); }).map(Number).sort(function (a, b) { return a - b; });
+  var best = 0, run = 0, prev = null;
+  keys.forEach(function (k) {
+    if (prev !== null && nextDay(prev) === k) run++; else run = 1;
+    if (run > best) best = run;
+    prev = k;
+  });
+  return best;
+}
+function readStats() {
+  var st = readJSON(STATS_KEY);
+  if (typeof st !== 'object' || !st) st = {};
+  if (!st.ach || typeof st.ach !== 'object') st.ach = {};
+  return st;
+}
+function readBest(diff) {
+  var key = diff === 'daily' ? 'sudoku-best-daily-' + dailySeed() : 'sudoku-best-' + diff;
+  try { return parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) { return 0; }
+}
+function bumpStats(won, elapsed) {
+  var st = readStats();
+  var d = state.difficulty;
+  st[d] = st[d] || { played: 0, won: 0 };
+  st[d].played = (st[d].played || 0) + 1;
+  if (won) {
+    st[d].won = (st[d].won || 0) + 1;
+    var now = Date.now();
+    var grant = function (id) { if (!st.ach[id]) st.ach[id] = now; };
+    grant('first');
+    if (d === 'classic') grant('classic');
+    if (d === 'hard') grant('hard');
+    if (d === '17') grant('17');
+    if (d !== 'classic' && state.magnifyUsed === 0) grant('nocheck');
+    if (d !== 'classic' && elapsed < 300) grant('fast');
+    if (d === 'daily') {
+      var s = currentStreak();
+      if (s >= 3) grant('streak3');
+      if (s >= 7) grant('streak7');
+    }
+  }
+  writeJSON(STATS_KEY, st);
+}
+function writeDailyLog(elapsed) {
+  var log = readJSON(DAILY_KEY);
+  log[String(dailySeed())] = { t: Math.floor(elapsed), shield: state.usedShield ? 1 : 0, moves: state.moves };
+  writeJSON(DAILY_KEY, log);
+}
+
+// ---------- 弹层（焦点管理：打开进弹层、Tab 困住、Esc 关（结算层除外）、关闭还原焦点） ----------
+var openOverlayEl = null, lastFocused = null;
+function focusablesIn(el) {
+  return Array.prototype.slice.call(el.querySelectorAll('a[href],button:not(:disabled),[tabindex]:not([tabindex="-1"])'))
+    .filter(function (n) { return n.offsetParent !== null; });
+}
+function openOverlay(el) {
+  lastFocused = document.activeElement;
+  el.classList.add('show');
+  openOverlayEl = el;
+  pauseClock();
+  var f = el.querySelector('[data-autofocus]') || focusablesIn(el)[0];
+  if (f) { try { f.focus(); } catch (e) {} }
+}
+function closeOverlay() {
+  if (!openOverlayEl) return;
+  openOverlayEl.classList.remove('show');
+  openOverlayEl = null;
+  if (lastFocused && document.contains(lastFocused)) { try { lastFocused.focus(); } catch (e) {} }
+  lastFocused = null;
+  resumeClockIfPossible();
+}
+function closeAllOverlays() {
+  Object.keys(overlays).forEach(function (k) { overlays[k].classList.remove('show'); });
+  openOverlayEl = null; lastFocused = null;
+}
+document.addEventListener('keydown', function (e) {
+  if (!openOverlayEl) return;
+  if (e.key === 'Escape') {
+    if (openOverlayEl !== overlays.victory && openOverlayEl !== overlays.fail) {
+      e.preventDefault();
+      if (openOverlayEl === overlays.confirm) { closeOverlay(); } // Esc = 继续本局
+      else closeOverlay();
+    }
+    return;
+  }
+  if (e.key === 'Tab') {
+    var f = focusablesIn(openOverlayEl);
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (!openOverlayEl.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+}, true);
+
+// ---------- 撤销（G2） ----------
+function pushUndo(entry) {
+  state.undo.push(entry);
+  if (state.undo.length > UNDO_LIMIT) state.undo.shift();
+}
+function invalidateBox(b) { // 宫内任何数字改动使该宫检查失效
+  state.boxChecked[b] = 0;
+  var sr = Math.floor(b / 3) * 3, sc = (b % 3) * 3;
+  for (var r = sr; r < sr + 3; r++) for (var c = sc; c < sc + 3; c++) state.checkedErr[r][c] = false;
+}
+function clearMarksAround(r, c, num) { // 填数后自动清除同行/列/宫该数字笔记；返回被清的清单供撤销恢复
+  var b = boxRange(r, c), cleared = [];
+  for (var rr = 0; rr < 9; rr++) for (var cc = 0; cc < 9; cc++) {
+    var sameRow = rr === r, sameCol = cc === c;
+    var sameBox = rr >= b.sr && rr < b.sr + 3 && cc >= b.sc && cc < b.sc + 3;
+    if (!sameRow && !sameCol && !sameBox) continue;
+    var s = state.marks[rr][cc];
+    if (s && s.has(num)) {
+      s.delete(num);
+      if (!s.size) state.marks[rr][cc] = null;
+      cleared.push({ r: rr, c: cc, nums: [num] });
+    }
+  }
+  return cleared;
+}
+function doUndo() {
+  if (state.gameOver || generating) return;
+  var e = state.undo.pop();
+  if (!e) { statusSet('没有可撤销的操作', 'is-bad'); return; }
+  state.moves++; state.undoUsed++; startClockIfNeeded();
+  if (e.t === 'fill') {
+    state.playerGrid[e.r][e.c] = e.prev; // 撤销本身不再触发 clearMarksAround
+    if (e.ownMarks && e.ownMarks.length) state.marks[e.r][e.c] = new Set(e.ownMarks);
+    (e.cleared || []).forEach(function (m) {
+      var s = state.marks[m.r][m.c] || new Set();
+      m.nums.forEach(function (n) { s.add(n); });
+      state.marks[m.r][m.c] = s;
+    });
+    invalidateBox(boxOf(e.r, e.c)); recomputeConflicts();
+  } else if (e.t === 'erase') {
+    state.playerGrid[e.r][e.c] = e.prev;
+    invalidateBox(boxOf(e.r, e.c)); recomputeConflicts();
+  } else if (e.t === 'mark') {
+    var s = state.marks[e.r][e.c] || new Set();
+    if (e.added) { s.delete(e.n); if (!s.size) state.marks[e.r][e.c] = null; }
+    else { s.add(e.n); state.marks[e.r][e.c] = s; }
+  } else if (e.t === 'markerase') {
+    state.marks[e.r][e.c] = new Set(e.prev);
+  } else if (e.t === 'flag') {
+    state.flags[e.r][e.c] = !e.added;
+  } else if (e.t === 'dig') {
+    state.dug[e.r][e.c] = false;
+    state.mineMap[e.r][e.c] = true;
+    state.mineCount++;
+    state.magnifyCount = e.mag; // 还原铲雷前的放大镜数
+    state.hintMap = calculateHints(state.mineMap);
+  }
+  updateAll();
+  scheduleSave();
+}
+
+// ---------- 逐格渲染（增量：buildGrid 一次，之后只改 class/aria/内容） ----------
+function buildGrid() {
+  boardEl.innerHTML = '';
+  cellEls = [];
+  focusIdx = 0;
+  for (var r = 0; r < 9; r++) {
+    var row = document.createElement('div');
+    row.className = 'sm-row';
+    row.setAttribute('role', 'row');
+    var cells = [];
+    for (var c = 0; c < 9; c++) {
+      var cell = document.createElement('div');
+      cell.className = 'sm-c';
+      cell.setAttribute('role', 'gridcell');
+      cell.tabIndex = -1;
+      cell.setAttribute('aria-selected', 'false');
+      cell.setAttribute('aria-readonly', 'false');
+      cell.dataset.r = r; cell.dataset.c = c;
+      cell.addEventListener('click', makeCellClick(r, c));
+      cell.addEventListener('pointerdown', makePressDown(r, c));
+      cell.addEventListener('pointermove', pressMove);
+      cell.addEventListener('pointerup', cancelPress);
+      cell.addEventListener('pointerleave', cancelPress);
+      cell.addEventListener('pointercancel', cancelPress);
+      row.appendChild(cell);
+      cells.push(cell);
+    }
+    boardEl.appendChild(row);
+    cellEls.push(cells);
+  }
+  cellEls[0][0].tabIndex = 0; // roving tabindex：只有当前格可 Tab
+}
+function clearDeal() {
+  if (!dealActive) return;
+  dealActive = false;
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) cellEls[r][c].classList.remove('deal');
+}
+function updateCell(r, c) {
+  var el = cellEls[r] && cellEls[r][c];
+  if (!el) return;
+  if (!state.puzzle || state.puzzle.length !== 9) return; // 布雷中（生成前）盘面未就绪
+  var given = state.puzzle[r][c] !== 0, pv = state.playerGrid[r][c];
+  var val = given ? state.puzzle[r][c] : pv;
+  var cls = ['sm-c'];
+  var sel = state.selected;
+  var inSel = !!(sel && sel.r === r && sel.c === c);
+  var selVal = sel ? (state.playerGrid[sel.r][sel.c] || state.puzzle[sel.r][sel.c]) : 0;
+  if (sel && !inSel && (r === sel.r || c === sel.c || boxOf(r, c) === boxOf(sel.r, sel.c))) cls.push('is-peer');
+  if (!inSel && val && ((sel && selVal && val === selVal) || (!sel && state.selectedNum && val === state.selectedNum))) cls.push('is-same');
+  if (inSel) cls.push('is-sel');
+  if (given) cls.push('is-given'); else if (pv) cls.push('is-user');
+  if (given && state.hintMap[r][c] > 0 && state.hintMap[r][c] === state.puzzle[r][c]) cls.push('is-hazard');
+  var isErr = !!(state.conflict[r][c] || state.checkedErr[r][c]);
+  if (isErr) cls.push('is-err');
+  var b = boxOf(r, c);
+  if (state.boxChecked[b] === 1 && !isErr) cls.push('is-ok');
+  if (state.dug[r][c]) cls.push('is-dug');
+  if (state.exposed[r][c] || state.revealed[r][c]) cls.push('is-mine');
+  if (state.flags[r][c]) cls.push('is-flagged');
+  if (armed && armedCell && armedCell.r === r && armedCell.c === c) cls.push('is-armed');
+  var isBoom = !!(state.exploded && state.exploded.r === r && state.exploded.c === c);
+  if (isBoom) cls.push('is-boom');
+  if (dealActive) cls.push('deal');
+  el.className = cls.join(' ');
+  el.style.setProperty('--d', r + c);
+  el.tabIndex = (focusIdx === r * 9 + c) ? 0 : -1;
+  el.setAttribute('aria-selected', inSel ? 'true' : 'false');
+  el.setAttribute('aria-readonly', given ? 'true' : 'false');
+  // aria-label：行/列 + 值/状态词（题目/已填/空格/已插旗/已铲雷/是地雷）
+  var label = '第' + (r + 1) + '行 第' + (c + 1) + '列';
+  if (state.exposed[r][c] || state.revealed[r][c]) label += '，是地雷(' + (isBoom ? '引爆' : '已暴露') + ')';
+  else if (val) label += '，' + (given ? '题目' : '已填') + val;
+  else label += '，空格';
+  if (given) label += '，相邻' + state.hintMap[r][c] + '颗雷';
+  if (state.flags[r][c]) label += '，已插旗';
+  if (state.dug[r][c]) label += '，已铲雷';
+  el.setAttribute('aria-label', label);
+  // 内容
+  var html = '';
+  if (val) html += '<span class="sm-n">' + val + '</span>';
+  else {
+    var s = state.marks[r][c];
+    if (s && s.size) {
+      html += '<span class="sm-marks" aria-hidden="true">';
+      for (var i = 1; i <= 9; i++) html += s.has(i) ? '<i>' + i + '</i>' : '<i></i>';
+      html += '</span>';
+    }
+  }
+  if (given && state.difficulty !== 'classic')
+    html += '<span class="sm-badge' + (state.hintMap[r][c] > 0 ? ' hot' : '') + '" aria-hidden="true">' + state.hintMap[r][c] + '</span>';
+  if (state.flags[r][c]) html += '<svg class="sm-flag" aria-hidden="true"><use href="#i-flag"/></svg>';
+  else if (state.dug[r][c] && !pv) html += '<svg class="sm-dugcheck" aria-hidden="true"><use href="#i-check"/></svg>';
+  if (state.boxChecked[b] === 1 && r % 3 === 0 && c % 3 === 0) html += '<span class="sm-boxchip ok" aria-hidden="true">✓</span>';
+  else if (state.boxChecked[b] === 2 && r % 3 === 0 && c % 3 === 0) html += '<span class="sm-boxchip bad" aria-hidden="true">✕</span>';
+  if (state.exposed[r][c] || state.revealed[r][c] || isBoom)
+    html += '<span class="sm-mineglyph" aria-hidden="true"><svg><use href="#i-mine"/></svg></span>';
+  el.innerHTML = html;
+}
+function updateAll() {
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) updateCell(r, c);
+  updateHUD(); updateTools(); updateNumpad();
+}
+
+// ---------- HUD / 工具 / 键盘 ----------
+function updateHUD() {
+  tickClock();
+  mineEl.textContent = state.mineCount;
+  flagEl.textContent = countFlags();
+  filledEl.textContent = filledCount() + '/' + state.totalEmpty;
+  progressEl.setAttribute('aria-valuemax', String(state.totalEmpty));
+  progressEl.setAttribute('aria-valuenow', String(filledCount()));
+  progressFill.style.width = state.totalEmpty ? (filledCount() / state.totalEmpty * 100).toFixed(2) + '%' : '0%';
+  var easy = state.difficulty === 'easy';
+  shieldEl.hidden = !easy;
+  if (easy) {
+    shieldEl.dataset.state = state.shield > 0 ? 'ready' : 'used';
+    shieldTxt.textContent = state.shield > 0 ? '护盾×1' : '护盾已用';
+  }
+  var daily = state.difficulty === 'daily';
+  streakEl.hidden = !daily;
+  if (daily) streakTxt.textContent = '连续 ' + currentStreak() + ' 天';
+  // G4：当日每日已完成 → 模式段 meta 变「已完成」
+  var dailyMeta = document.querySelector('.sm-mode[data-diff="daily"] small');
+  if (dailyMeta) dailyMeta.textContent = readJSON(DAILY_KEY)[String(dailySeed())] ? '已完成' : '今日';
+  checkCount.textContent = '×' + state.magnifyCount;
+  updateDigMeter();
+}
+function updateDigMeter() {
+  if (state.difficulty === 'classic') { digBtn.hidden = true; digBtn.disabled = true; return; }
+  digBtn.hidden = false;
+  var t = state.selected, target = false, n = 0;
+  if (t && !generating && !state.gameOver &&
+      state.puzzle[t.r][t.c] === 0 && state.playerGrid[t.r][t.c] === 0) {
+    target = true; n = filledAround(t.r, t.c);
+  }
+  if (armed) {
+    digBtn.classList.add('is-armed');
+    digMeter.textContent = '再按一次';
+    digBtn.disabled = false;
+    digBtn.classList.remove('is-ready');
+    return;
+  }
+  digBtn.classList.remove('is-armed');
+  digMeter.textContent = target ? n + '/3' : '';
+  digBtn.disabled = !target || n < 3;
+  digBtn.classList.toggle('is-ready', target && n >= 3);
+}
+function updateTools() {
+  var classic = state.difficulty === 'classic';
+  cardEl.classList.toggle('is-classic', classic);
+  toolsEl.classList.toggle('is-classic', classic);
+  undoBtn.disabled = state.undo.length === 0 || state.gameOver;
+  noteBtn.disabled = state.gameOver;
+  noteBtn.setAttribute('aria-pressed', String(state.markMode));
+  flagBtn.hidden = classic; // 经典模式无雷可插：三键隐藏，工具条 3 键
+  flagBtn.disabled = classic || state.gameOver;
+  flagBtn.setAttribute('aria-pressed', String(state.flagMode));
+  checkBtn.hidden = classic;
+  checkBtn.disabled = classic || state.gameOver;
+  checkBtn.setAttribute('aria-pressed', String(state.magnifyMode));
+  checkBtn.classList.toggle('is-ready', state.magnifyMode || state.magnifyCount > 0);
+  updateDigMeter();
+}
+function buildNumpad() {
+  numpadEl.innerHTML = '';
+  numKeys = [];
+  for (var n = 1; n <= 9; n++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sm-key';
+      b.innerHTML = '<b>' + n + '</b><span class="sm-thumb" aria-hidden="true">' +
+        '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
+        '<em class="sm-count" aria-hidden="true">0/9</em>';
+      b.addEventListener('click', function () { if (openOverlayEl) return; handleDigit(n); });
+      numpadEl.appendChild(b);
+      numKeys.push(b);
+    })(n);
+  }
+  var er = document.createElement('button');
+  er.type = 'button';
+  er.className = 'sm-key';
+  er.setAttribute('aria-label', '擦除所选格子的数字');
+  er.innerHTML = '<svg aria-hidden="true"><use href="#i-back"/></svg>';
+  er.addEventListener('click', function () { if (openOverlayEl) return; handleErase(); });
+  numpadEl.appendChild(er);
+}
+function updateNumpad() {
+  if (!numKeys.length || !state.puzzle || state.puzzle.length !== 9) return;
+  var counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  var boxHas = [];
+  for (var i = 0; i < 10; i++) boxHas.push([false, false, false, false, false, false, false, false, false]);
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) {
+    var v = state.puzzle[r][c] || state.playerGrid[r][c];
+    if (v) { counts[v]++; boxHas[v][boxOf(r, c)] = true; }
+  }
+  var litVal = 0;
+  if (state.selected) litVal = state.playerGrid[state.selected.r][state.selected.c] || state.puzzle[state.selected.r][state.selected.c];
+  else if (state.selectedNum) litVal = state.selectedNum;
+  for (var n = 1; n <= 9; n++) {
+    var b = numKeys[n - 1];
+    b.classList.toggle('is-full', counts[n] >= 9);
+    b.disabled = counts[n] >= 9;
+    b.classList.toggle('is-lit', litVal === n);
+    b.querySelector('.sm-count').textContent = counts[n] + '/9';
+    b.setAttribute('aria-label', '填入 ' + n + '，已放 ' + counts[n] + ' 个，还缺 ' + (9 - counts[n]) + ' 个');
+    var thumbs = b.querySelectorAll('.sm-thumb i');
+    for (var bi = 0; bi < 9; bi++) thumbs[bi].classList.toggle('on', boxHas[n][bi]);
+  }
+}
+
+// ---------- 冲突 ----------
+function recomputeConflicts() {
+  var grid = mkObj();
+  var cells = [];
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) {
+    if (state.playerGrid[r][c] !== 0) cells.push({ r: r, c: c, v: state.playerGrid[r][c], b: boxOf(r, c) });
+  }
+  for (var i = 0; i < cells.length; i++) for (var j = i + 1; j < cells.length; j++) {
+    var a = cells[i], b2 = cells[j];
+    if (a.v !== b2.v) continue;
+    if (a.r === b2.r || a.c === b2.c || a.b === b2.b) { grid[a.r][a.c] = true; grid[b2.r][b2.c] = true; }
+  }
+  state.conflict = grid;
+}
+
+// ---------- 小动效 ----------
+function oneShotClass(el, cls, ms) {
+  if (REDUCED || !el) return;
+  el.classList.add(cls);
+  setTimeout(function () { el.classList.remove(cls); }, ms);
+}
+function shakeCell(r, c) { oneShotClass(cellEls[r][c], 'is-shake', 300); }
+function popCell(r, c) { oneShotClass(cellEls[r][c], 'is-pop', 260); }
+function shakeConflicts(r, c) {
+  if (REDUCED) return;
+  var v = state.playerGrid[r][c] || state.puzzle[r][c];
+  if (!v) return;
+  var b = boxRange(r, c);
+  for (var i = 0; i < 9; i++) {
+    var e1 = state.puzzle[r][i] || state.playerGrid[r][i];
+    if (i !== c && e1 === v) shakeCell(r, i);
+    var e2 = state.puzzle[i][c] || state.playerGrid[i][c];
+    if (i !== r && e2 === v) shakeCell(i, c);
+  }
+  for (var rr = b.sr; rr < b.sr + 3; rr++) for (var cc = b.sc; cc < b.sc + 3; cc++) {
+    if (rr === r && cc === c) continue;
+    var e3 = state.puzzle[rr][cc] || state.playerGrid[rr][cc];
+    if (e3 === v) shakeCell(rr, cc);
+  }
+}
+function rippleUnits(r, c) { // 行/列/宫因本子填满 → 涟漪（不判对错，避免泄露信息）
+  if (REDUCED) return;
+  var units = [[]];
+  for (var i = 0; i < 9; i++) units[0].push([r, i]);
+  units.push([]);
+  for (var j = 0; j < 9; j++) units[1].push([j, c]);
+  var b = boxRange(r, c);
+  units.push([]);
+  for (var rr = b.sr; rr < b.sr + 3; rr++) for (var cc = b.sc; cc < b.sc + 3; cc++) units[2].push([rr, cc]);
+  units.forEach(function (unit) {
+    var full = unit.every(function (p) { return state.playerGrid[p[0]][p[1]] !== 0; });
+    if (!full) return;
+    unit.forEach(function (p) {
+      var d = Math.abs(p[0] - r) + Math.abs(p[1] - c);
+      var el = cellEls[p[0]][p[1]];
+      el.classList.add('is-done');
+      el.style.animationDelay = (d * 35) + 'ms';
+      setTimeout(function () { el.classList.remove('is-done'); el.style.animationDelay = ''; }, 950 + d * 35);
+    });
+  });
+}
+
+// ---------- 选中 / 点击 / 键盘导航 ----------
+function selectCell(r, c) {
+  state.selected = { r: r, c: c };
+  state.selectedNum = null;
+  focusIdx = r * 9 + c;
+  disarmDig();
+}
+function onCellClick(r, c) {
+  if (generating || state.gameOver || openOverlayEl) return;
+  if (state.magnifyMode) { tryMagnifyCell(r, c); return; }
+  if (state.flagMode) { toggleFlag(r, c); return; }
+  selectCell(r, c);
+  updateAll();
+  if (!shovelHintShown && state.puzzle[r][c] === 0 && state.playerGrid[r][c] === 0 && state.difficulty !== 'classic') {
+    shovelHintShown = true;
+    statusSet('长按空格可铲雷（相邻同宫填满 3 格后）', '', false);
+  }
+}
+function makeCellClick(r, c) { return function () { onCellClick(r, c); }; }
+boardEl.addEventListener('focusin', function (e) {
+  var el = e.target;
+  if (!el.classList || !el.classList.contains('sm-c')) return;
+  var r = +el.dataset.r, c = +el.dataset.c;
+  if (!(state.selected && state.selected.r === r && state.selected.c === c)) {
+    selectCell(r, c);
+    updateAll();
+  } else { focusIdx = r * 9 + c; }
+});
+function moveSel(nr, nc) {
+  if (generating) return;
+  nr = Math.max(0, Math.min(8, nr)); nc = Math.max(0, Math.min(8, nc));
+  selectCell(nr, nc);
+  updateAll();
+  try { cellEls[nr][nc].focus({ preventScroll: true }); } catch (e) {}
+}
+function handleDigit(n) {
+  if (generating || state.gameOver) return;
+  if (state.flagMode) { statusSet('插旗模式：点击空格插旗，再点一次拔旗（F 键也可）', '', false); return; }
+  if (!state.selected) { state.selectedNum = n; updateAll(); return; }
+  var t = state.selected;
+  if (state.markMode) { toggleMark(t.r, t.c, n); return; }
+  placeNumber(n);
+}
+function handleErase() {
+  if (generating || state.gameOver) return;
+  if (state.flagMode) { statusSet('插旗模式：点击空格插旗，再点一次拔旗（F 键也可）', '', false); return; }
+  if (!state.selected) return;
+  var t = state.selected;
+  if (state.markMode) { clearMarksCell(t.r, t.c); return; }
+  placeNumber(0);
+}
+
+// ---------- 填数 / 擦除 ----------
+function placeNumber(n) {
+  if (generating || state.gameOver) return;
+  if (!state.selected) return;
+  var r = state.selected.r, c = state.selected.c;
+  if (state.puzzle[r][c] !== 0) { statusSet('这是题目数字，不能修改', '', false); return; }
+  if (state.flags[r][c]) { shakeCell(r, c); statusSet('该格已插旗，先拔旗再填数', 'is-bad'); return; } // 旗 = 防误触锁
+  var prev = state.playerGrid[r][c];
+  if (n !== 0 && state.mineMap[r][c]) { // 填到雷：护盾或终局
+    state.moves++; startClockIfNeeded();
+    state.lastMove = { r: r, c: c };
+    if (state.difficulty === 'easy' && state.shield > 0) { shieldSave(r, c); scheduleSave(); }
+    else failGame(r, c);
+    return;
+  }
+  if (prev === n) return; // 无变化不计步
+  var ownMarks = (n !== 0 && state.marks[r][c] && state.marks[r][c].size) ? Array.from(state.marks[r][c]) : null;
+  var cleared = (n !== 0) ? clearMarksAround(r, c, n) : null;
+  state.playerGrid[r][c] = n;
+  if (n !== 0) state.marks[r][c] = null;
+  invalidateBox(boxOf(r, c));
+  recomputeConflicts();
+  state.moves++; startClockIfNeeded();
+  state.lastMove = { r: r, c: c };
+  pushUndo({ t: 'fill', r: r, c: c, prev: prev, ownMarks: ownMarks, cleared: cleared });
+  updateAll();
+  if (n !== 0) {
+    popCell(r, c);
+    if (state.conflict[r][c]) { shakeConflicts(r, c); statusSet('有冲突：同行/列/宫已有相同数字', 'is-bad'); }
+    rippleUnits(r, c);
+  }
+  if (checkVictory(state.puzzle, state.solution, state.playerGrid, state.mineMap)) { showVictory(); return; }
+  scheduleSave();
+}
+
+// ---------- 铅笔 ----------
+function toggleMark(r, c, n) {
+  if (generating || state.gameOver) return;
+  if (state.puzzle[r][c] !== 0 || state.playerGrid[r][c] !== 0) { statusSet('只能给空格做铅笔笔记', 'is-bad'); return; }
+  var s = state.marks[r][c] || (state.marks[r][c] = new Set());
+  var added = !s.has(n);
+  if (added) s.add(n); else { s.delete(n); if (!s.size) state.marks[r][c] = null; }
+  state.moves++; startClockIfNeeded();
+  pushUndo({ t: 'mark', r: r, c: c, n: n, added: added });
+  updateCell(r, c); updateHUD();
+  scheduleSave();
+}
+function clearMarksCell(r, c) {
+  var s = state.marks[r][c];
+  if (!s || !s.size) return;
+  var prev = Array.from(s).sort(function (a, b) { return a - b; });
+  state.marks[r][c] = null;
+  state.moves++; startClockIfNeeded();
+  pushUndo({ t: 'markerase', r: r, c: c, prev: prev });
+  updateCell(r, c); updateHUD();
+  scheduleSave();
+}
+
+// ---------- 疑雷旗（G3：只对空格；旗子格拒绝填数） ----------
+function toggleFlag(r, c) {
+  if (generating || state.gameOver) return;
+  if (state.puzzle[r][c] !== 0 || state.playerGrid[r][c] !== 0 || state.dug[r][c]) {
+    statusSet('只能给空格插旗', 'is-bad');
+    return;
+  }
+  state.flags[r][c] = !state.flags[r][c];
+  state.moves++; startClockIfNeeded();
+  pushUndo({ t: 'flag', r: r, c: c, added: state.flags[r][c] });
+  updateAll();
+  scheduleSave();
+}
+
+// ---------- 检查（放大镜） ----------
+function isBoxFilled(b) {
+  var sr = Math.floor(b / 3) * 3, sc = (b % 3) * 3;
+  for (var r = sr; r < sr + 3; r++) for (var c = sc; c < sc + 3; c++)
+    if (state.puzzle[r][c] === 0 && state.playerGrid[r][c] === 0) return false;
+  return true;
+}
+function checkBox(b) {
+  var sr = Math.floor(b / 3) * 3, sc = (b % 3) * 3, all = true, errs = [];
+  for (var r = sr; r < sr + 3; r++) for (var c = sc; c < sc + 3; c++) {
+    if (state.puzzle[r][c] === 0 && state.playerGrid[r][c] !== state.solution[r][c]) {
+      all = false; errs.push([r, c]);
+    }
+  }
+  return { allCorrect: all, errors: errs };
+}
+function toggleMagnifyMode() {
+  if (generating || state.gameOver) return;
+  if (state.difficulty === 'classic') return;
+  if (!state.magnifyMode && state.magnifyCount <= 0) {
+    statusSet('放大镜用完了！铲雷成功可获得', 'is-bad');
+    return;
+  }
+  state.magnifyMode = !state.magnifyMode;
+  if (state.magnifyMode) {
+    state.markMode = false; state.flagMode = false;
+    if (!magnifyHintShown) {
+      magnifyHintShown = true;
+      statusSet('检查模式：点击一个已填满数字的宫进行检查', '', true);
+    }
+  }
+  updateTools();
+}
+function tryMagnifyCell(r, c) {
+  if (generating || state.gameOver) return;
+  var exit = function () { state.magnifyMode = false; updateTools(); };
+  if (state.magnifyCount <= 0) { exit(); statusSet('放大镜用完了！', 'is-bad'); return; }
+  var b = boxOf(r, c);
+  if (state.boxChecked[b]) { exit(); statusSet('该宫已经检查过了', 'is-bad'); return; }
+  if (!isBoxFilled(b)) { exit(); statusSet('该宫还有空格未填，先填满再检查', 'is-bad'); return; }
+  state.magnifyCount--; state.magnifyUsed++;
+  state.moves++; startClockIfNeeded();
+  var res = checkBox(b);
+  if (res.allCorrect) {
+    state.boxChecked[b] = 1;
+    statusSet('检查通过！该宫 9 个数字全部正确', 'is-good');
+  } else {
+    state.boxChecked[b] = 2;
+    res.errors.forEach(function (p) { state.checkedErr[p[0]][p[1]] = true; });
+    statusSet('该宫有 ' + res.errors.length + ' 个错误数字，已标出', 'is-bad');
+  }
+  exit();
+  updateAll();
+  scheduleSave();
+}
+
+// ---------- 铲雷（G3：门槛可视化 n/3 + 拦截 + 两击确认 + 长按快路径） ----------
+function attemptDig(r, c) { // 门槛闸门：被拦截不调用 tryShovel、不计步
+  if (generating || state.gameOver) return;
+  if (state.puzzle[r][c] !== 0 || state.playerGrid[r][c] !== 0) return;
+  var n = filledAround(r, c);
+  if (n < 3) {
+    shakeCell(r, c);
+    statusSet('还差 ' + (3 - n) + ' 格：相邻同宫先填满 3 格', 'is-bad');
+    return;
+  }
+  tryShovel(r, c);
+}
+function tryShovel(r, c) { // 真正执行到才算一步
+  if (generating || state.gameOver) return;
+  state.moves++; startClockIfNeeded();
+  if (!state.mineMap[r][c]) { // M8 无果
+    shakeCell(r, c);
+    statusSet('这格没有雷', 'is-bad');
+    scheduleSave();
+    return;
+  }
+  var mag = state.magnifyCount;
+  if (correctAround(r, c) >= 3) { // M7 铲雷成功
+    state.mineMap[r][c] = false;
+    state.dug[r][c] = true;
+    state.mineCount--;
+    state.hintMap = calculateHints(state.mineMap);
+    if (state.magnifyCount < state.magnifyMax) state.magnifyCount++;
+    state.flags[r][c] = false; // 铲雷成功自动去旗
+    pushUndo({ t: 'dig', r: r, c: c, mag: mag });
+    oneShotClass(cellEls[r][c], 'is-shine', 320);
+    oneShotClass(cellEls[r][c], 'is-fresh', 320);
+    oneShotClass(checkBtn, 'is-pulse', 260);
+    statusSet(state.mineCount === 0 ? '所有地雷已清空！继续填完数独' : '铲雷成功 · 检查 +1', 'is-good');
+    updateAll();
+    if (checkVictory(state.puzzle, state.solution, state.playerGrid, state.mineMap)) { showVictory(); return; }
+    scheduleSave();
+  } else { // 触发 B：已填≥3 但正确 <3
+    if (state.difficulty === 'easy' && state.shield > 0) { shieldSave(r, c); scheduleSave(); }
+    else failGame(r, c);
+  }
+}
+function armDig(r, c) {
+  disarmDig();
+  armed = true; armedCell = { r: r, c: c };
+  armedTimer = setTimeout(disarmDig, ARMED_MS);
+  cellEls[r][c].classList.add('is-armed');
+  digBtn.classList.add('is-armed');
+  digMeter.textContent = '再按一次';
+  digBtn.disabled = false;
+  statusSet('再按一次确认铲雷（4 秒内）', '', false);
+}
+function disarmDig() {
+  armed = false;
+  if (armedTimer) { clearTimeout(armedTimer); armedTimer = null; }
+  if (armedCell) {
+    var el = cellEls[armedCell.r] && cellEls[armedCell.r][armedCell.c];
+    if (el) el.classList.remove('is-armed');
+    armedCell = null;
+  }
+  digBtn.classList.remove('is-armed');
+  updateDigMeter();
+}
+function digAction() { // Space / 铲雷键：两击确认
+  if (generating || state.gameOver) return;
+  if (state.difficulty === 'classic') return;
+  var t = state.selected;
+  if (!t) { statusSet('先选一个空格，再铲雷', '', false); return; }
+  if (state.puzzle[t.r][t.c] !== 0 || state.playerGrid[t.r][t.c] !== 0) {
+    statusSet('只能铲空格下的雷', 'is-bad'); return;
+  }
+  var n = filledAround(t.r, t.c);
+  if (n < 3) {
+    shakeCell(t.r, t.c);
+    statusSet('还差 ' + (3 - n) + ' 格：相邻同宫先填满 3 格', 'is-bad');
+    return;
+  }
+  if (armed && armedCell && armedCell.r === t.r && armedCell.c === t.c) {
+    disarmDig();
+    attemptDig(t.r, t.c);
+    return;
+  }
+  armDig(t.r, t.c);
+}
+
+// ---------- 长按（600ms 快路径） ----------
+function makePressDown(r, c) {
+  return function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (state.gameOver || generating || state.markMode || state.flagMode || state.magnifyMode) return;
+    if (state.difficulty === 'classic') return;
+    if (state.puzzle[r][c] !== 0 || state.playerGrid[r][c] !== 0) return;
+    cancelPress();
+    pressCell = { r: r, c: c, el: cellEls[r][c] };
+    pressXY = { x: e.clientX, y: e.clientY };
+    pressCell.el.classList.add('is-press');
+    pressTimer = setTimeout(function () {
+      cancelPress();
+      attemptDig(r, c);
+    }, PRESS_MS);
+  };
+}
+function pressMove(e) {
+  if (pressTimer && pressXY && Math.hypot(e.clientX - pressXY.x, e.clientY - pressXY.y) > 10) cancelPress();
+}
+function cancelPress() {
+  if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+  if (pressCell && pressCell.el) pressCell.el.classList.remove('is-press');
+  pressCell = null; pressXY = null;
+}
+
+// ---------- 护盾（G2 触发 A/B） ----------
+function shieldSave(r, c) {
+  state.shield = 0;
+  state.usedShield = true;
+  state.exposed[r][c] = true; // 条纹暴露，雷仍在，条件满足后铲掉
+  boardEl.classList.add('is-quake');
+  setTimeout(function () { boardEl.classList.remove('is-quake'); }, 420);
+  updateAll();
+  statusSet('护盾挡下了爆炸 · 雷已暴露', 'is-good', true);
+  setTimeout(function () {
+    $('shield-meta').textContent = '这格是雷（第 ' + (r + 1) + ' 行 · 第 ' + (c + 1) + ' 列），条件满足后铲掉它；护盾已用';
+    openOverlay(overlays.shield);
+  }, REDUCED ? 0 : 320);
+}
+
+// ---------- 失败（M10：揭雷链；终局三件套清档） ----------
+function failGame(r, c) {
+  state.gameOver = true;
+  state.exploded = { r: r, c: c };
+  endGameNow();
+  pauseClock();
+  disarmDig(); cancelPress();
+  updateAll();
+  statusSet('踩雷了 · 本局结束', 'is-bad', true);
+  var mines = [];
+  for (var rr = 0; rr < 9; rr++) for (var cc = 0; cc < 9; cc++) {
+    if (state.mineMap[rr][cc] && !state.dug[rr][cc] && !(rr === r && cc === c)) mines.push([rr, cc]);
+  }
+  mines.sort(function (a, b) {
+    var da = (a[0] - r) * (a[0] - r) + (a[1] - c) * (a[1] - c);
+    var db = (b[0] - r) * (b[0] - r) + (b[1] - c) * (b[1] - c);
+    return da - db;
+  });
+  var delay;
+  if (REDUCED) {
+    mines.forEach(function (m) { state.revealed[m[0]][m[1]] = true; updateCell(m[0], m[1]); });
+    delay = 400;
+  } else {
+    mines.forEach(function (m, i) {
+      setTimeout(function () {
+        state.revealed[m[0]][m[1]] = true;
+        updateCell(m[0], m[1]);
+      }, 160 + i * 70); // 160ms 起、间隔 ≤70ms；一次一格，单帧同显 ≤12
+    });
+    delay = 160 + mines.length * 70 + 400;
+  }
+  setTimeout(function () {
+    $('fail-meta').textContent = '第 ' + (r + 1) + ' 行 · 第 ' + (c + 1) + ' 列是一颗雷';
+    $('fail-time').textContent = fmtTime(Math.floor(currentElapsed()));
+    $('fail-filled').textContent = filledCount() + '/' + state.totalEmpty;
+    openOverlay(overlays.fail);
+  }, delay);
+}
+
+// ---------- 胜利（M11：波 + 雷翻旗 + 纸屑；结算前终局三件套） ----------
+function showVictory() {
+  state.gameOver = true;
+  endGameNow();
+  pauseClock();
+  disarmDig(); cancelPress();
+  var elapsed = Math.floor(currentElapsed());
+  var bestKey = state.difficulty === 'daily' ? 'sudoku-best-daily-' + dailySeed() : 'sudoku-best-' + state.difficulty;
+  var best = readBest(state.difficulty);
+  var isBest = !state.usedShield && (!best || elapsed < best); // 用过护盾的局不写最佳
+  if (isBest) { try { localStorage.setItem(bestKey, String(elapsed)); } catch (e) {} best = elapsed; }
+  if (state.difficulty === 'daily') writeDailyLog(elapsed);
+  bumpStats(true, elapsed);
+  // 雷格翻旗（视觉）
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) {
+    if (state.mineMap[r][c] && !state.dug[r][c]) state.flags[r][c] = true;
+  }
+  $('victory-meta').textContent = DIFF_NAMES[state.difficulty] +
+    (state.noGuess ? ' · 无猜通过' : '') +
+    (isBest ? ' · 新纪录' : (best ? ' · 最佳 ' + fmtTime(best) : '')) +
+    (state.usedShield ? ' · 用过护盾 · 不计最佳' : '');
+  $('v-time').textContent = fmtTime(elapsed);
+  $('v-undo').textContent = String(state.undoUsed);
+  $('v-check').textContent = state.magnifyUsed + '/' + state.magnifyMax;
+  $('v-shield').textContent = state.usedShield ? '已用' : '未用';
+  var daily = state.difficulty === 'daily';
+  $('v-streak').hidden = !daily;
+  if (daily) $('v-streak-txt').textContent = '连续 ' + currentStreak() + ' 天 · 今天已打卡';
+  updateAll();
+  var origin = state.lastMove || { r: 8, c: 8 };
+  if (!REDUCED) { // 胜利波：切比雪夫距离 ×40ms
+    for (var rr2 = 0; rr2 < 9; rr2++) for (var cc2 = 0; cc2 < 9; cc2++) {
+      var d = Math.max(Math.abs(rr2 - origin.r), Math.abs(cc2 - origin.c));
+      var el = cellEls[rr2][cc2];
+      el.classList.add('is-wave');
+      el.style.animationDelay = (d * 40) + 'ms';
+      (function (el, dd) {
+        setTimeout(function () { el.classList.remove('is-wave'); el.style.animationDelay = ''; }, 950 + dd * 40);
+      })(el, d);
+    }
+  }
+  setTimeout(function () {
+    openOverlay(overlays.victory);
+    if (!REDUCED) confetti();
+  }, REDUCED ? 400 : 600);
+}
+
+// ---------- 纸屑（原生 canvas ~40 行；三连发参数参考 canvas-confetti README:62-78, ISC, 未引库） ----------
+function confetti() {
+  var cv = document.createElement('canvas');
+  cv.className = 'sm-confetti';
+  var dpr = window.devicePixelRatio || 1;
+  cv.width = window.innerWidth * dpr;
+  cv.height = window.innerHeight * dpr;
+  cv.style.width = window.innerWidth + 'px';
+  cv.style.height = window.innerHeight + 'px';
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  var COLORS = ['#FFC94D', '#52D9AA', '#F3F0FF'];
+  var parts = [];
+  function burst(x, y, angleDeg, spread, count) {
+    for (var i = 0; i < count; i++) {
+      var a = (angleDeg + (Math.random() - 0.5) * spread) * Math.PI / 180;
+      var speed = 9 + Math.random() * 6;
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(a) * speed, vy: Math.sin(a) * speed,
+        s: 5 + Math.random() * 5,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+        color: COLORS[(Math.random() * COLORS.length) | 0],
+        life: 0, max: 170 + (Math.random() * 80 | 0)
+      });
+    }
+  }
+  burst(window.innerWidth / 2, 0, 90, 75, 30);                 // 中央 origin y:0
+  setTimeout(function () { burst(0, window.innerHeight * 0.6, 60, 55, 15); }, 250);    // 左炮 angle 60
+  setTimeout(function () { burst(window.innerWidth, window.innerHeight * 0.6, 120, 55, 15); }, 400); // 右炮 angle 120
+  var frames = 0;
+  (function loop() {
+    frames++;
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    var alive = 0;
+    parts.forEach(function (p) {
+      if (p.life >= p.max) return;
+      alive++;
+      p.life++;
+      p.vy += 0.22;          // 重力
+      p.vx *= 0.985; p.vy *= 0.985; // 阻力
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      var alpha = p.life > p.max - 30 ? Math.max(0, (p.max - p.life) / 30) : 1;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s);
+      ctx.restore();
+    });
+    if (alive > 0 && frames < 400) requestAnimationFrame(loop);
+    else cv.remove();
+  })();
+}
+
+// ---------- 初始化 / 每局生成（M16：布雷中 → 延后一帧生成 → 发牌） ----------
+function syncModeUI() {
+  var btns = document.querySelectorAll('.sm-mode');
+  btns.forEach(function (b) {
+    b.setAttribute('aria-pressed', String(b.dataset.diff === state.difficulty));
+  });
+  var classic = state.difficulty === 'classic';
+  cardEl.classList.toggle('is-classic', classic);
+  toolsEl.classList.toggle('is-classic', classic);
+}
+function initGame(difficulty) {
+  var epoch = ++genEpoch;
+  clearTimeout(saveTimer);
+  disarmDig(); cancelPress(); statusClear();
+  generating = true; smEnded = false; restored = false;
+  firstAction = false;
+  pauseClock(); timerBase = 0; timerStamp = 0; timerOn = false;
+  state.difficulty = difficulty; state.seed = 0;
+  state.gameOver = false; state.exploded = null; state.lastMove = null;
+  state.selected = null; state.selectedNum = null;
+  state.markMode = false; state.flagMode = false; state.magnifyMode = false;
+  state.magnifyCount = 0; state.magnifyUsed = 0; state.magnifyMax = MAG_MAX[difficulty] || 7;
+  state.shield = difficulty === 'easy' ? 1 : 0; state.usedShield = false; state.noGuess = false;
+  state.undo = []; state.moves = 0; state.undoUsed = 0;
+  state.mineCount = getMineCount(difficulty);
+  state.puzzle = []; state.solution = [];
+  state.playerGrid = mkNum(); state.mineMap = mkBool(); state.hintMap = mkNum();
+  state.dug = mkBool(); state.flags = mkBool(); state.exposed = mkBool(); state.revealed = mkBool();
+  state.marks = mkNull(); state.conflict = mkObj(); state.checkedErr = mkObj();
+  state.boxChecked = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+  state.totalEmpty = 0;
+  focusIdx = 0;
+  dealActive = false;
+  closeAllOverlays();
+  syncModeUI();
+  updateHUD(); updateTools(); updateNumpad(); // 盘面未生成，只刷 HUD/工具/键盘（旧盘正淡出）
+  statusSet('布雷中…', '', true); // 总是显示（快速生成一闪而过；17数 p50 218ms 可见）
+  var hadBoard = boardEl.children.length > 0;
+  var buildDark = function () {
+    if (epoch !== genEpoch) return;
+    buildGrid();
+  };
+  var kick = function () {
+    requestAnimationFrame(function () {
+      setTimeout(function () { if (epoch === genEpoch) generate(); }, 0);
+    });
+  };
+  if (hadBoard && !REDUCED) {
+    boardEl.classList.add('sm-out');
+    setTimeout(function () {
+      boardEl.classList.remove('sm-out');
+      buildDark(); kick();
+    }, 120);
+  } else { buildDark(); kick(); }
+}
+function generate() {
+  var isDaily = state.difficulty === 'daily';
+  if (isDaily) setRng(mulberry32(dailySeed()));
+  var g = generatePuzzle(state.difficulty);
+  state.puzzle = g.puzzle;
+  state.solution = g.solution;
+  state.noGuess = !!g.noGuess;
+  state.seed = isDaily ? dailySeed() : Date.now() % 100000000;
+  state.playerGrid = state.puzzle.map(function (row) { return row.slice(); });
+  state.mineCount = getMineCount(state.difficulty);
+  state.mineMap = placeMines(state.puzzle, state.mineCount);
+  if (isDaily) setRng(Math.random);
+  state.hintMap = calculateHints(state.mineMap);
+  state.totalEmpty = 0;
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) if (state.puzzle[r][c] === 0) state.totalEmpty++;
+  recomputeConflicts();
+  generating = false;
+  dealActive = true;
+  updateAll();
+  statusClear();
+  saveGameNow();
+  setTimeout(clearDeal, 900);
+}
+
+// ---------- 战绩弹层（G4：最佳读旧键 sudoku-best-*） ----------
+function renderStats() {
+  var st = readStats();
+  var body = $('stats-body');
+  var rows = '<div class="sm-stats-rows">';
+  ['classic', 'easy', 'hard', '17', 'daily'].forEach(function (d) {
+    var s = st[d] || { played: 0, won: 0 };
+    var b = readBest(d);
+    rows += '<div class="sm-srow"><span>' + DIFF_NAMES[d] + '</span><span>已玩 ' + (s.played || 0) +
+      ' · 胜 ' + (s.won || 0) + ' · 最佳 <b>' + (b ? fmtTime(b) : '—') + '</b></span></div>';
+  });
+  rows += '<div class="sm-srow"><span>每日连胜</span><span>当前 <b>' + currentStreak() + '</b> 天 · 最高 <b>' + maxStreak() + '</b> 天</span></div>';
+  rows += '</div><div class="sm-ach">';
+  ACH.forEach(function (a) {
+    var got = !!st.ach[a.id];
+    rows += '<div' + (got ? ' class="got"' : '') + '><b>' + a.t + '</b>' + a.d + '</div>';
+  });
+  rows += '</div>';
+  body.innerHTML = rows;
+}
+
+// ---------- 键盘（document 级 + 可编辑元素守卫，借鉴 super-sudoku useBoardShortcuts） ----------
+document.addEventListener('keydown', function (e) {
+  if (openOverlayEl) return; // 弹层自己的键盘处理在捕获阶段
+  var t = e.target;
+  if (t && t.closest && t.closest('input,textarea,select,[contenteditable="true"],[contenteditable=""]')) return;
+  var k = e.key;
+  if (e.ctrlKey || e.metaKey) {
+    if (k === 'z' || k === 'Z') { e.preventDefault(); doUndo(); return; }
+    if (k === 'Home') { e.preventDefault(); moveSel(0, 0); return; }   // Ctrl+Home 盘首
+    if (k === 'End') { e.preventDefault(); moveSel(8, 8); return; }    // Ctrl+End 盘尾
+    return;
+  }
+  if (e.altKey) return;
+  if (k >= '1' && k <= '9') { handleDigit(parseInt(k, 10)); return; }
+  if (k === 'Backspace' || k === 'Delete' || k === '0') { handleErase(); return; }
+  if (k === 'ArrowUp') { e.preventDefault(); var t0 = state.selected || { r: 0, c: 0 }; moveSel(t0.r - 1, t0.c); return; }
+  if (k === 'ArrowDown') { e.preventDefault(); var t1 = state.selected || { r: 0, c: 0 }; moveSel(t1.r + 1, t1.c); return; }
+  if (k === 'ArrowLeft') { e.preventDefault(); var t2 = state.selected || { r: 0, c: 0 }; moveSel(t2.r, t2.c - 1); return; }
+  if (k === 'ArrowRight') { e.preventDefault(); var t3 = state.selected || { r: 0, c: 0 }; moveSel(t3.r, t3.c + 1); return; }
+  if (k === 'Home') { e.preventDefault(); var t4 = state.selected || { r: 0, c: 0 }; moveSel(t4.r, 0); return; }
+  if (k === 'End') { e.preventDefault(); var t5 = state.selected || { r: 0, c: 0 }; moveSel(t5.r, 8); return; }
+  if (k === 'PageUp') { e.preventDefault(); var t6 = state.selected || { r: 0, c: 0 }; moveSel(t6.r - 3, t6.c); return; }
+  if (k === 'PageDown') { e.preventDefault(); var t7 = state.selected || { r: 0, c: 0 }; moveSel(t7.r + 3, t7.c); return; }
+  if (k === 'z' || k === 'Z') { doUndo(); return; }
+  if (k === 'n' || k === 'N') { togglePencil(); return; }
+  if (k === 'f' || k === 'F') { flagKey(); return; }
+  if (k === ' ' || e.code === 'Space') {
+    var ae = document.activeElement;
+    var onBoard = ae && ae.classList && ae.classList.contains('sm-c');
+    var onBody = !ae || ae === document.body;
+    if (onBoard || onBody) { e.preventDefault(); digAction(); }
+    return; // 焦点在其它按钮上：Space 是原生激活，不冲突
+  }
+  if (k === 'Escape') { disarmDig(); }
+});
+function togglePencil() {
+  if (generating || state.gameOver) return;
+  var on = !state.markMode;
+  state.markMode = on;
+  state.flagMode = false;
+  if (on && state.magnifyMode) state.magnifyMode = false;
+  if (on && !pencilHintShown) {
+    pencilHintShown = true;
+    statusSet('铅笔模式：选中空格后点数字做笔记，再点一次取消', '', true);
+  }
+  updateTools();
+}
+function flagKey() {
+  if (generating || state.gameOver) return;
+  if (state.difficulty === 'classic') return; // 经典模式不响应
+  if (!state.selected) { statusSet('先选一个空格，再按 F 插旗', '', false); return; }
+  toggleFlag(state.selected.r, state.selected.c);
+}
+
+// ---------- 事件绑定 ----------
+document.querySelectorAll('.sm-mode').forEach(function (b) {
+  b.addEventListener('click', function () { requestNewGame(b.dataset.diff); });
+});
+function requestNewGame(diff) {
+  if (state.moves >= 3 && !state.gameOver && !generating) {
+    $('confirm-msg').textContent = '本局已进行 ' + state.moves + ' 步，确定要新开一局吗？';
+    overlays.confirm.dataset.diff = diff;
+    openOverlay(overlays.confirm); // 默认焦点「继续本局」，Esc = 继续
+  } else {
+    initGame(diff);
+  }
+}
+undoBtn.addEventListener('click', function () { if (!openOverlayEl) doUndo(); });
+digBtn.addEventListener('click', function () { if (!openOverlayEl) digAction(); });
+noteBtn.addEventListener('click', function () { if (!openOverlayEl) togglePencil(); });
+flagBtn.addEventListener('click', function () {
+  if (openOverlayEl) return;
+  state.flagMode = !state.flagMode;
+  if (state.flagMode) state.markMode = false;
+  updateTools();
+  if (state.flagMode) statusSet('插旗模式：点击空格插旗，再点一次拔旗', '', false);
+});
+checkBtn.addEventListener('click', function () { if (!openOverlayEl) toggleMagnifyMode(); });
+newBtn.addEventListener('click', function () { if (!openOverlayEl) requestNewGame(state.difficulty); });
+$('rules-link').addEventListener('click', function (e) { e.preventDefault(); openOverlay(overlays.rules); });
+$('stats-link').addEventListener('click', function (e) { e.preventDefault(); renderStats(); openOverlay(overlays.stats); });
+$('rules-close').addEventListener('click', closeOverlay);
+$('stats-close').addEventListener('click', closeOverlay);
+$('v-again').addEventListener('click', function () { initGame(state.difficulty); });
+$('v-switch').addEventListener('click', function () {
+  closeOverlay();
+  var cur = document.querySelector('.sm-mode[aria-pressed="true"]') || document.querySelector('.sm-mode');
+  if (cur) cur.focus(); // 焦点到模式分段，不自动开新局
+});
+$('v-share').addEventListener('click', function () {
+  var text = '数独扫雷 · 排雷完成 · ' + DIFF_NAMES[state.difficulty] + ' · 用时 ' + $('v-time').textContent;
+  shareUrl(text);
+});
+$('fail-retry').addEventListener('click', function () { initGame(state.difficulty); });
+$('fail-switch').addEventListener('click', function () {
+  closeOverlay();
+  var cur = document.querySelector('.sm-mode[aria-pressed="true"]') || document.querySelector('.sm-mode');
+  if (cur) cur.focus();
+});
+$('shield-ok').addEventListener('click', closeOverlay);
+$('confirm-ok').addEventListener('click', function () {
+  var diff = overlays.confirm.dataset.diff || state.difficulty;
+  closeOverlay();
+  initGame(diff);
+});
+$('confirm-cancel').addEventListener('click', closeOverlay);
+// 遮罩点击：结算层（victory/fail）必须选按钮；其余可点遮罩关闭（confirm = 继续本局）
+Object.keys(overlays).forEach(function (k) {
+  overlays[k].addEventListener('click', function (e) {
+    if (e.target !== overlays[k]) return;
+    if (k === 'victory' || k === 'fail') return;
+    closeOverlay();
+  });
+});
+// 右键 = 开/关旗（桌面）
+boardEl.addEventListener('contextmenu', function (e) {
+  e.preventDefault();
+  if (openOverlayEl || generating || state.gameOver) return;
+  if (state.difficulty === 'classic') return;
+  var cell = e.target.closest('.sm-c');
+  if (!cell) return;
+  toggleFlag(+cell.dataset.r, +cell.dataset.c);
+});
+// 可见性：hidden 暂停计时并立即写盘；回来满足条件则恢复
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) { flushSave(); pauseClock(); }
+  else resumeClockIfPossible();
+});
+window.addEventListener('pagehide', flushSave);
+
+// ---------- 分享（桌面复制链接 / 移动端系统分享） ----------
+function shareUrl(text) {
+  var data = { title: '数独扫雷', text: text || '数独 + 扫雷，来试试这局会不会炸！', url: location.href };
+  if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(location.href).catch(function () { window.prompt('复制链接：', location.href); });
+  } else {
+    window.prompt('复制链接：', location.href);
+  }
+}
+var shareBtn = $('share-btn');
+if (shareBtn) {
+  shareBtn.addEventListener('click', function () {
+    var label = shareBtn.textContent;
+    var done = function () { shareBtn.textContent = '链接已复制'; setTimeout(function () { shareBtn.textContent = '分享'; }, 1600); };
+    if (navigator.share) { navigator.share({ title: '数独扫雷', text: '数独 + 扫雷，来试试这局会不会炸！', url: location.href }).catch(function () {}); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(location.href).then(done, function () { window.prompt('复制链接：', location.href); });
     } else {
       window.prompt('复制链接：', location.href);
     }
   });
+}
+
+// ---------- 读屏调试句柄（供自动化冒烟脚本读取游戏内部状态；不影响页面行为） ----------
+window.__sm = {
+  get state() { return state; },
+  get cellEls() { return cellEls; }
+};
+
+// ---------- 启动 ----------
+// sudoku.js 为 defer：defer 脚本在 DOMContentLoaded 前执行，函数已就绪
+function boot() {
+  buildNumpad();
+  if (!tryRestore()) initGame('easy');
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
 })();
 </script>
 </body>

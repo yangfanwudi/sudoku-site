@@ -977,3 +977,387 @@ summary:focus{
   outline:2px solid #ffd200;
   outline-offset:2px;
 }
+
+/* ============================================================
+   ====== 「深夜排雷图」· 数独扫雷改版样式（追加块，保持在本文件末尾） ======
+   作用域：body.page-game（仅 index.html 有）+ .sm-* / .hero-* / .badge / .chips / .sm-fig
+   （以上类已 grep 核实：14 个非 index 页出现 0 次，为 index-only；全站共用类
+   .site-header__inner / .site-nav / .btn / .feedback-fab 的覆盖一律带 body.page-game 前缀；
+   同一选择器的基础规则与媒体查询规则前缀保持一致，禁止混用特异性压掉单列规则）。
+   来源署名：状态分层/涟漪/揭雷节奏借鉴 chogan (MIT)；数字键计数与键盘守卫借鉴 super-sudoku (MIT)；
+   计时起点借鉴 vue-minesweeper (MIT)；败局全揭示借鉴 emoji-minesweeper (MIT)；
+   纸屑参数参考 canvas-confetti (ISC, 未引入库)；棋盘 ARIA 结构遵循 W3C WAI-ARIA APG (W3C SD License)。
+   token 值与 design/sudoku/spec.md §1.1、design/sudoku/mock/index.html、
+   design/sudoku/_check/palette_check.py 完全同源（改色先改脚本再同步）。
+   ============================================================ */
+
+/* ---------- token（全部挂 body.page-game；:root 不动，文章页一条不生效） ---------- */
+body.page-game{
+  --sm-card-0:#191545; --sm-card-1:#110E30;
+  --sm-well:#0E0B2E; --sm-grout:#241E52; --sm-line:#8C85CE;
+  --sm-cell:#2B2561; --sm-cell-peer:#3A337C; --sm-cell-same:#5E4C1E;
+  --sm-hazard:rgba(236,72,49,.30); --sm-dug:rgba(64,214,170,.17);
+  --sm-ok:rgba(64,214,170,.09); --sm-err:rgba(255,90,74,.20);
+  --sm-boom:#E8412F; --sm-on-boom:#1A0705;
+  --sm-key:#2F2869; --sm-key-hover:#3A3280;
+  --sm-line-soft:rgba(140,133,206,.26);
+  --sm-gold:#FFC94D; --sm-gold-deep:#F5A623; --sm-on-gold:#1C1405;
+  --sm-text:#F3F0FF; --sm-text-2:#CFC9F0; --sm-text-3:#A29CCB;
+  --sm-given:#F8F6FF; --sm-user:#6EE7BD; --sm-badge:#C9C3EA; --sm-badge-hot:#FFC94D;
+  --sm-note:#C9C3EA; --sm-err-c:#FF8A7A; --sm-ok-c:#52D9AA; --sm-flag:#FF8A7A;
+  --sm-mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;
+  --sm-ease-out:cubic-bezier(.2,.7,.2,1);
+  --sm-ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+/* 外壳微调（仅 page-game）：去掉 background-attachment:fixed（整页截图下半页变白的伪影源） */
+body.page-game{background:radial-gradient(900px 500px at 50% -10%,#2a2450 0,#0f0c29 45%,#08060f 100%)}
+body.page-game [hidden]{display:none!important}
+
+/* ---------- hero（index-only 类，不加前缀；基础规则自足：padding:0 覆盖旧 804 行） ---------- */
+.hero{position:relative;padding:0;
+  background:url(assets/hero-bg-v2.webp) center right/cover no-repeat,
+             linear-gradient(90deg,#0F0C26,#191545)}   /* 两层：webp 失败时露渐变兜底 */
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(9,7,20,.97) 0%,rgba(9,7,20,.92) 38%,rgba(9,7,20,.62) 68%,rgba(9,7,20,.30) 100%)}
+.hero__inner{max-width:1180px;margin:0 auto;position:relative;z-index:1;display:grid;align-items:start;
+  grid-template-columns:minmax(0,1fr) 600px;grid-template-areas:"intro game" "aside game";
+  gap:8px 40px;padding:20px 22px 12px}
+.hero__intro{grid-area:intro;padding-top:30px;min-width:0}
+.hero__game{grid-area:game;min-width:0}
+.hero__aside{grid-area:aside;padding-top:30px;min-width:0}
+.hero h1{font-size:56px;line-height:1.05;margin:16px 0 12px;text-align:left;
+  background:linear-gradient(90deg,#f7971e,#ffd200);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent}
+.hero__lead{font-size:16.5px;line-height:1.85;color:#c9c2e0;max-width:520px}
+.hero__actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 0}
+.hero__aside .hero__stats{margin:0 0 16px;gap:34px}
+.hero__aside .hero__stats b{font-size:24px}
+.hero__aside .hero__note{margin-top:16px}
+.hero__aside .hero__quick{margin-top:18px;padding-top:18px}
+/* M1 首屏入场：keyframes from + backwards（禁止基础样式 opacity:0——JS/动画失败时必须是可见终态） */
+@keyframes sm-fade-up{from{opacity:0;transform:translateY(12px)}}
+.hero h1{animation:sm-fade-up .32s var(--sm-ease-out) backwards}
+.hero__intro .hero__lead{animation:sm-fade-up .32s var(--sm-ease-out) .08s backwards}
+.hero__intro .hero__actions{animation:sm-fade-up .32s var(--sm-ease-out) .16s backwards}
+.hero__aside{animation:sm-fade-up .32s var(--sm-ease-out) .24s backwards}
+/* 共用类触控目标（文章页无 page-game 类，不受影响） */
+body.page-game .btn{min-height:44px}
+
+/* ---------- 游戏卡容器（与 token 分开写，避免挂错作用域） ---------- */
+.sm-card{position:relative;
+  background:linear-gradient(180deg,var(--sm-card-0),var(--sm-card-1));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;padding:20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 26px 60px -26px rgba(0,0,0,.78);
+  animation:sm-rise .42s var(--sm-ease-out) backwards}
+@keyframes sm-rise{from{opacity:0;transform:translateY(12px)}}
+
+/* ---------- 模式分段 ---------- */
+.sm-modes{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--sm-well);
+  border:1px solid rgba(255,255,255,.06);padding:3px;border-radius:12px;margin-bottom:10px}
+.sm-mode{min-height:44px;border:0;background:transparent;border-radius:9px;color:var(--sm-text-2);
+  cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1px;padding:2px 4px;
+  transition:background .15s var(--sm-ease-out),color .15s var(--sm-ease-out)}
+.sm-mode b{font-size:13px;font-weight:600;line-height:1.2}
+.sm-mode small{font-size:10.5px;color:var(--sm-text-3);line-height:1.2}
+.sm-mode:hover{background:rgba(255,255,255,.06)}
+.sm-mode[aria-pressed="true"]{background:var(--sm-gold);color:var(--sm-on-gold)}
+.sm-mode[aria-pressed="true"] small{color:rgba(28,20,5,.85)}
+
+/* ---------- HUD ---------- */
+.sm-hud{display:flex;align-items:center;gap:14px;font:500 13.5px/1 var(--sm-mono);color:var(--sm-text-2)}
+.sm-read{display:inline-flex;align-items:center;gap:5px;flex:none}
+.sm-read svg{width:14px;height:14px;color:var(--sm-text-3);flex:none}
+.sm-read b{font-weight:600;color:var(--sm-text);font-variant-numeric:tabular-nums}
+.sm-read.is-hot b{color:var(--sm-gold)}
+.sm-shield,.sm-streak{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:5px 9px;
+  border-radius:999px;border:1px solid rgba(255,201,77,.4);color:var(--sm-gold);
+  font:600 11.5px/1 var(--sm-mono);white-space:nowrap;flex:none}
+.sm-shield svg,.sm-streak svg{width:13px;height:13px;flex:none}
+.sm-shield[data-state="used"]{border-color:rgba(255,255,255,.14);color:var(--sm-text-3)}
+.sm-progress{height:2px;border-radius:2px;background:rgba(255,255,255,.08);margin:9px 0 10px;overflow:hidden}
+.sm-progress i{display:block;height:100%;border-radius:2px;width:0;
+  background:linear-gradient(90deg,var(--sm-gold-deep),var(--sm-gold));
+  transition:width .5s var(--sm-ease-out)}
+/* HUD 状态槽：行内反馈核心，不弹窗不遮挡 */
+.sm-status{flex:1;min-width:0;font:600 12px/1.35 var(--sm-mono);color:var(--sm-text-2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;letter-spacing:.01em;
+  transition:opacity .24s var(--sm-ease-out)}
+.sm-status.is-good{color:var(--sm-gold)}
+.sm-status.is-bad{color:var(--sm-err-c)}
+.sm-status.is-out{opacity:0}
+@keyframes sm-fadein{from{opacity:0}}
+.sm-status.sm-pulse{animation:sm-fadein .12s var(--sm-ease-out)}
+
+/* ---------- 棋盘 ---------- */
+.sm-board{--board:max(380px, min(100%, calc(100dvh - 396px)));
+  width:var(--board);max-width:100%;margin:0 auto;aspect-ratio:1;
+  display:grid;grid-template-rows:repeat(9,1fr);gap:1px;
+  background:var(--sm-well);padding:3px;
+  border:1px solid rgba(140,133,206,.5);border-radius:10px;
+  box-shadow:0 16px 36px -20px rgba(0,0,0,.85);
+  overflow:hidden;position:relative}
+.sm-row{display:grid;grid-template-columns:repeat(9,1fr);gap:1px;min-height:0}
+.sm-row:nth-child(3n+1):not(:first-child){border-top:2px solid var(--sm-line)}
+.sm-c{position:relative;background:var(--sm-cell);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;user-select:none;-webkit-user-select:none;min-width:0;min-height:0;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sm-c:nth-child(3n+1):not(:first-child){border-left:2px solid var(--sm-line)}
+.sm-c:hover{background:var(--sm-cell-peer)}
+/* 格子状态 = 一条覆盖链（优先级从低到高，书写顺序即优先级，spec §2.3 总表） */
+.sm-c.is-peer{background:var(--sm-cell-peer)}
+.sm-c.is-ok{background:var(--sm-ok)}
+.sm-c.is-same{background:var(--sm-cell-same)}
+.sm-c.is-dug{background:var(--sm-dug)}
+.sm-c.is-hazard{background:var(--sm-hazard)}
+.sm-c.is-err{background:var(--sm-err)}
+.sm-c.is-mine{background:repeating-linear-gradient(135deg,rgba(232,65,47,.34) 0 6px,rgba(20,16,48,.55) 6px 12px)}
+.sm-c.is-boom{background:var(--sm-boom);color:var(--sm-on-boom);z-index:1;animation:sm-boom .28s var(--sm-ease-spring)}
+@keyframes sm-boom{from{transform:scale(1.3)}}
+/* 选中四角瞄准框（一个伪元素 8 条渐变）+ 与错误环同现时让位 */
+.sm-c.is-sel::after{content:"";position:absolute;inset:1px;pointer-events:none;color:var(--sm-gold);
+  background:
+    linear-gradient(currentColor,currentColor) left top/26% 2px,
+    linear-gradient(currentColor,currentColor) left top/2px 26%,
+    linear-gradient(currentColor,currentColor) right top/26% 2px,
+    linear-gradient(currentColor,currentColor) right top/2px 26%,
+    linear-gradient(currentColor,currentColor) left bottom/26% 2px,
+    linear-gradient(currentColor,currentColor) left bottom/2px 26%,
+    linear-gradient(currentColor,currentColor) right bottom/26% 2px,
+    linear-gradient(currentColor,currentColor) right bottom/2px 26%;
+  background-repeat:no-repeat;
+  animation:sm-lockon .22s var(--sm-ease-spring)}
+@keyframes sm-lockon{from{transform:scale(1.3);opacity:0}}
+/* 冲突/错误：红环（非颜色指示） */
+.sm-c.is-err::after{content:"";position:absolute;inset:1px;pointer-events:none;color:var(--sm-err-c);
+  background:none;border:2px solid currentColor;border-radius:3px}
+/* 铲雷确认（armed）：四角框变红 */
+.sm-c.is-armed.is-sel::after{color:var(--sm-err-c)}
+.sm-n{font-size:24px;font-weight:700;line-height:1;padding-bottom:7px;color:var(--sm-given);
+  font-variant-numeric:tabular-nums}
+.sm-c.is-user .sm-n{font-weight:600;color:var(--sm-user)}
+.sm-c.is-dug .sm-n{color:var(--sm-user)}
+.sm-c.is-err.is-user .sm-n{color:var(--sm-err-c)}
+/* 雷数徽标：左下角 chip；0 也必须可读（8.10:1），经典模式整列隐藏 */
+.sm-badge{position:absolute;left:3px;bottom:3px;min-width:12px;padding:0 3px;border-radius:4px;
+  font:700 10px/13px var(--sm-mono);color:var(--sm-badge);text-align:center}
+.sm-badge.hot{background:rgba(255,201,77,.14);color:var(--sm-badge-hot)}
+/* 铅笔笔记：3×3 固定槽位，命中才写字 */
+.sm-marks{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);pointer-events:none}
+.sm-marks i{display:flex;align-items:center;justify-content:center;font:600 9px/1 var(--sm-mono);
+  font-style:normal;color:var(--sm-note)}
+/* 旗 / 已铲勾 / 宫检查徽标 */
+.sm-flag{position:absolute;top:2px;right:3px;width:12px;height:12px;color:var(--sm-flag);pointer-events:none}
+.sm-dugcheck{position:absolute;top:2px;right:3px;width:11px;height:11px;color:var(--sm-ok-c);pointer-events:none}
+.sm-boxchip{position:absolute;top:1px;left:2px;min-width:13px;height:13px;border-radius:4px;
+  display:grid;place-items:center;font:700 9px/1 var(--sm-mono);color:#0F0C26;pointer-events:none}
+.sm-boxchip.ok{background:var(--sm-ok-c)}
+.sm-boxchip.bad{background:var(--sm-err-c)}
+/* 暴露/揭出的雷：中央雷形 SVG */
+.sm-mineglyph{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.sm-mineglyph svg{width:52%;height:52%;color:#FF8A7A}
+.sm-c.is-boom .sm-mineglyph svg{color:#1A0705}
+/* 长按充能：金 24% 圆形填充 600ms linear（与阈值同步） */
+.sm-c.is-press::before{content:"";position:absolute;inset:0;background:rgba(255,201,77,.24);
+  clip-path:circle(0% at 50% 50%);animation:sm-press .6s linear forwards;z-index:2;pointer-events:none}
+@keyframes sm-press{to{clip-path:circle(75% at 50% 50%)}}
+/* 铲雷成功：径向擦亮 + 青勾弹入 */
+.sm-c.is-shine::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:rgba(64,214,170,.18);clip-path:circle(0% at 50% 50%);
+  animation:sm-shine .26s var(--sm-ease-out) forwards}
+@keyframes sm-shine{to{clip-path:circle(75% at 50% 50%)}}
+.sm-c.is-fresh .sm-dugcheck{animation:sm-checkpop .22s var(--sm-ease-spring)}
+@keyframes sm-checkpop{from{transform:scale(1.5);opacity:0}}
+/* 发牌：对角线扫入 + 题目数字盖印 */
+.sm-c.deal{animation:sm-deal .32s var(--sm-ease-out) backwards;animation-delay:calc(var(--d,0) * 12ms)}
+.sm-c.deal .sm-n{animation:sm-stamp .14s var(--sm-ease-out) backwards;animation-delay:calc(var(--d,0) * 12ms + .1s)}
+@keyframes sm-deal{from{opacity:0;transform:scale(.86)}}
+@keyframes sm-stamp{from{opacity:0;transform:scale(1.3)}}
+/* 落子 pop / 完成单元涟漪 / 冲突 shake / 胜利波 */
+.sm-c.is-pop .sm-n{animation:sm-pop .16s var(--sm-ease-spring)}
+@keyframes sm-pop{from{opacity:0;transform:scale(1.35)}}
+.sm-c.is-done{animation:sm-done .42s var(--sm-ease-out)}
+@keyframes sm-done{40%{transform:scale(1.06);filter:brightness(1.25)}}
+.sm-c.is-shake{animation:sm-shake .24s var(--sm-ease-out)}
+@keyframes sm-shake{25%{transform:translateX(-3px)}55%{transform:translateX(3px)}85%{transform:translateX(-2px)}}
+.sm-c.is-wave{animation:sm-wave .42s var(--sm-ease-out)}
+@keyframes sm-wave{40%{transform:scale(1.06);filter:brightness(1.15)}}
+/* 护盾 quake / 布雷中旧盘淡出 */
+.sm-board.is-quake{animation:sm-quake .34s var(--sm-ease-out)}
+@keyframes sm-quake{20%{transform:translate(1px,-1px)}45%{transform:translate(-2px,1px)}70%{transform:translate(1px,0)}}
+.sm-board.sm-out{animation:sm-dout .12s var(--sm-ease-out) forwards}
+@keyframes sm-dout{to{opacity:0}}
+/* 经典模式（0 雷）：雷数徽标整列隐藏、旗数读数隐藏 */
+.sm-card.is-classic .sm-badge{display:none}
+.sm-card.is-classic .sm-read-flag{display:none}
+
+/* ---------- 数字键盘 ---------- */
+.sm-numpad{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:10px}
+.sm-key{position:relative;min-height:54px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;background:var(--sm-key);border:1px solid var(--sm-line-soft);
+  border-radius:10px;color:var(--sm-text);cursor:pointer;font-family:inherit;padding:2px;
+  transition:background .12s var(--sm-ease-out),transform .12s var(--sm-ease-out),
+             border-color .12s var(--sm-ease-out),color .12s var(--sm-ease-out)}
+.sm-key b{font:600 20px/1 var(--sm-mono);font-variant-numeric:tabular-nums}
+.sm-key:hover{background:var(--sm-key-hover);border-color:var(--sm-line);transform:translateY(-1px)}
+.sm-key:active{transform:translateY(1px)}
+.sm-key.is-full{color:var(--sm-text-3);background:#1D1849}
+.sm-key.is-full b{color:var(--sm-text-3)}
+.sm-key.is-lit{border-color:rgba(255,201,77,.55);background:rgba(255,201,77,.1)}
+.sm-key svg{width:15px;height:15px;color:var(--sm-err-c)}
+.sm-key.is-full svg{color:var(--sm-text-3)}
+.sm-thumb{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1px;
+  width:21px;height:21px;padding:1.5px;background:rgba(255,255,255,.05);border-radius:4px;flex:none}
+.sm-thumb i{background:rgba(255,255,255,.09);border-radius:1px}
+.sm-thumb i.on{background:var(--sm-gold)}
+/* 已放 n/9：桌面由缩略图承担、隐藏；≤700px 显示在键右上角 */
+.sm-count{display:none}
+
+/* ---------- 工具条 ---------- */
+.sm-tools{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.sm-tools.is-classic{grid-template-columns:repeat(3,1fr)}
+.sm-tool{min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;background:transparent;border:1px solid var(--sm-line-soft);border-radius:10px;
+  color:var(--sm-text-2);cursor:pointer;font-family:inherit;padding:2px 1px;
+  transition:background .12s,border-color .12s,color .12s,transform .12s}
+.sm-tool svg{width:15px;height:15px;flex:none}
+.sm-tool span{font-size:11px;line-height:1;white-space:nowrap}
+.sm-tool em{font-style:normal;font:600 10px/1 var(--sm-mono);color:var(--sm-gold)}
+.sm-tool:hover{background:rgba(255,255,255,.05);border-color:var(--sm-line)}
+.sm-tool:active{transform:translateY(1px)}
+.sm-tool[aria-pressed="true"]{background:rgba(255,201,77,.13);border-color:rgba(255,201,77,.5);color:var(--sm-gold)}
+.sm-tool.is-ready{border-color:rgba(255,201,77,.55);color:var(--sm-gold)}
+.sm-tool.is-armed{background:rgba(255,138,122,.14);border-color:rgba(255,138,122,.55);color:var(--sm-err-c)}
+@keyframes sm-tick{from{transform:scale(1.2)}}
+.sm-tool.is-pulse{animation:sm-tick .2s var(--sm-ease-spring)}
+.sm-tool:disabled{opacity:.35;cursor:not-allowed}
+.sm-tool:disabled:hover{background:transparent;border-color:var(--sm-line-soft);transform:none}
+
+/* ---------- 卡底注脚 ---------- */
+.sm-foot{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:12px;color:var(--sm-text-3)}
+.sm-foot a{color:var(--sm-text-2);text-decoration:none;padding:5px 0}
+.sm-foot a:hover{color:var(--sm-gold)}
+.sm-kbd{margin-left:auto;display:flex;gap:9px;align-items:center;color:var(--sm-text-3);
+  font-size:11.5px;white-space:nowrap}
+.sm-kbd kbd{font:600 10.5px/1 var(--sm-mono);padding:3px 5px;border:1px solid rgba(255,255,255,.16);
+  border-bottom-width:2px;border-radius:4px;background:rgba(255,255,255,.05);color:var(--sm-text-2)}
+
+/* ---------- 弹层（胜利/失败/护盾/规则/战绩/确认） ---------- */
+.sm-overlay{position:fixed;inset:0;display:none;background:rgba(6,4,16,.7);backdrop-filter:blur(6px);
+  place-items:center;z-index:1000;padding:20px}
+.sm-overlay.show{display:grid}
+.sm-result{width:min(400px,100%);background:linear-gradient(180deg,#1B1642,#120F30);
+  border:1px solid rgba(255,201,77,.22);border-radius:18px;padding:26px 24px;text-align:center;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.9);animation:sm-in .32s var(--sm-ease-out)}
+@keyframes sm-in{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes sm-up{from{opacity:0;transform:translateY(24px)}}
+.sm-result--wide{width:min(480px,100%);max-height:min(84dvh,780px);overflow:auto;text-align:left;padding:22px 20px}
+.sm-result .sm-ico{width:40px;height:40px;color:var(--sm-gold)}
+.sm-result .sm-ico.is-bad{color:var(--sm-err-c)}
+.sm-result h2{font-size:22px;margin:10px 0 4px;color:#fff}
+.sm-result .meta{color:var(--sm-text-3);font-size:13px;margin-bottom:14px}
+.sm-result .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+.sm-result .stats div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:9px 4px}
+.sm-result dt{font-size:10.5px;color:var(--sm-text-3);margin-bottom:3px}
+.sm-result dd{font:600 15px/1.1 var(--sm-mono);color:var(--sm-text);font-variant-numeric:tabular-nums;margin:0}
+.sm-result .streak{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sm-gold);
+  border:1px solid rgba(255,201,77,.28);background:rgba(255,201,77,.07);padding:7px 12px;
+  border-radius:999px;margin-bottom:16px}
+.sm-result .streak svg{width:14px;height:14px}
+.sm-result .actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sm-result .actions .btn{min-height:44px;padding:9px 16px;font-size:14px}
+/* 规则弹层 */
+.sm-rules h3{font-size:13px;color:var(--sm-gold);margin:16px 0 6px;letter-spacing:.06em}
+.sm-rules h3:first-child{margin-top:2px}
+.sm-rules p,.sm-rules li{color:var(--sm-text-2);font-size:13px;line-height:1.8;margin:0 0 6px}
+.sm-rules ul{padding-left:18px;margin:0 0 6px}
+.sm-rules .sm-kbd{margin:6px 0 0;display:flex;flex-wrap:wrap}
+.sm-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.sm-legend figure{margin:0}
+.sm-lg{width:64px;text-align:center}
+.sm-lg .sm-c{width:36px;height:36px;border-radius:6px;margin:0 auto;cursor:default}
+.sm-lg figcaption{font-size:10px;color:var(--sm-text-3);margin-top:4px;line-height:1.4}
+.sm-lg .sm-n{font-size:14px;padding-bottom:4px}
+.sm-lg .sm-badge{font-size:8px;line-height:10px;min-width:9px;left:2px;bottom:2px}
+.sm-lg .sm-flag,.sm-lg .sm-dugcheck{width:9px;height:9px;top:1px;right:2px}
+/* 战绩弹层 */
+.sm-stats-rows{display:grid;gap:6px;margin:12px 0}
+.sm-srow{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font:500 13px/1.4 var(--sm-mono);color:var(--sm-text-2);background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:8px 10px}
+.sm-srow b{color:var(--sm-text);font-variant-numeric:tabular-nums;font-weight:600}
+.sm-ach{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0 2px}
+.sm-ach div{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;
+  padding:8px 10px;color:var(--sm-text-3);font-size:12px;line-height:1.5;opacity:.55}
+.sm-ach div.got{border-color:rgba(255,201,77,.32);color:var(--sm-text-2);background:rgba(255,201,77,.06);opacity:1}
+.sm-ach div.got b{color:var(--sm-gold);font-weight:600}
+.sm-ach b{display:block;font-size:12.5px;margin-bottom:2px}
+
+/* ---------- 内容区插画 ---------- */
+.sm-fig{margin:24px 0}
+.sm-fig img{display:block;width:100%;max-width:min(100%,680px);height:auto;border-radius:14px}
+.sm-fig figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+/* ---------- 纸屑画布 ---------- */
+.sm-confetti{position:fixed;inset:0;z-index:1200;pointer-events:none}
+
+/* ---------- 响应式（前缀纪律：index-only 类不带前缀，共用类带 body.page-game） ---------- */
+@media (max-width:1023px){
+  .hero__inner{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "game" "aside";
+    max-width:640px;gap:18px;padding-top:24px}
+  .hero__intro,.hero__aside{padding-top:0;text-align:center}
+  .hero h1{font-size:44px;text-align:center}
+  .hero__lead{margin:0 auto}
+  .hero__actions,.hero__stats{justify-content:center}
+  .hero__note,.hero__quick{margin-left:auto;margin-right:auto}
+  .hero__quick li{text-align:left}
+  .hero__game{max-width:600px;margin:0 auto;width:100%}
+}
+@media (max-width:700px){
+  body.page-game .site-header__inner{padding:8px 14px;gap:10px}
+  body.page-game .site-nav{display:none}
+  body.page-game .btn{min-height:44px;padding:9px 14px;font-size:14px}
+  body.page-game .btn--primary{display:none}
+  body.page-game .feedback-fab{display:none}
+  .hero{padding:0 6px}
+  .hero::before{background:linear-gradient(180deg,rgba(9,7,20,.97),rgba(9,7,20,.93))}
+  .hero__inner{padding:12px 0 10px;gap:10px;max-width:100%}
+  .badge{display:none}
+  .hero h1{font-size:30px;margin:8px 0 6px}
+  .hero__lead{font-size:14.5px;line-height:1.7}
+  .hero__lead .lead-b{display:none}
+  .hero__actions{margin:12px 0 0;gap:8px}
+  .hero__aside{padding-top:6px;text-align:left}
+  .hero__stats{gap:24px}
+  .hero__quick{max-width:none}
+  .chips{justify-content:flex-start}
+  .sm-card{border-radius:14px;padding:10px}
+  .sm-board{--board:min(100%, calc(100dvh - 430px))}
+  .sm-n{font-size:20px;padding-bottom:5px}
+  .sm-marks i{font-size:8px}
+  .sm-badge{font-size:9px;line-height:11px;min-width:10px;bottom:2px;left:2px}
+  .sm-flag,.sm-dugcheck{width:10px;height:10px}
+  .sm-numpad{grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+  .sm-thumb{display:none}
+  .sm-key{min-height:46px}
+  .sm-key b{font-size:20px}
+  .sm-count{display:block;position:absolute;top:4px;right:6px;font:600 9px/1 var(--sm-mono);color:var(--sm-text-3)}
+  .sm-tools{gap:5px;margin-top:6px}
+  .sm-tool{min-height:44px}
+  .sm-tool span{font-size:10.5px}
+  .sm-tool em{font-size:9.5px}
+  .sm-kbd{display:none}
+  .sm-foot{margin-top:8px;justify-content:center;gap:18px}
+  .sm-hud{gap:9px;font-size:12.5px}
+  .sm-shield,.sm-streak{padding:4px 7px;font-size:11px}
+  .sm-mode b{font-size:12px}
+  .sm-mode small{font-size:10px}
+  .sm-result{width:100%;max-width:100%;border-radius:18px 18px 0 0;border-bottom:0;
+    animation:sm-up .28s var(--sm-ease-out)}
+  .sm-overlay.show{align-items:end;padding:12px 0 0}
+  .sm-result--wide{width:100%}
+  .sm-ach{grid-template-columns:1fr}
+}
