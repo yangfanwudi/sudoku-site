@@ -2,7 +2,7 @@
 
 在线免费小游戏：标准 9×9 数独 + 扫雷式隐藏地雷。四种难度：经典（0 雷）、简单（5 雷）、困难（10 雷）、17 数（12 雷），外加每日挑战。
 
-![数独扫雷首页截图](assets/screenshots/home-desktop.jpg)
+![数独扫雷首页截图](https://cdn.jsdelivr.net/gh/yangfanwudi/sudoku-site@b6a358c5622664096508731f16a59825b9d315ae/assets/screenshots/home-desktop.jpg)
 
 线上地址：https://sudoku.vocabfan.online/
 
